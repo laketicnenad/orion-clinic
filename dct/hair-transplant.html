@@ -373,7 +373,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="ot-hl">
 <h1 class="ot-h1">{{tr.name}}</h1>
 <p class="ot-sub" style="margin-top: 20px; max-width: 44ch">{{tr.lead}}</p>
-<div class="ot-btns"><a href="#planner" class="ot-btn ot-btnl">{{u.addPlan}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="index.html" class="ot-btn ot-btng">{{u.video}}</a></div>
+<div class="ot-btns"><a href="#planner" class="ot-btn ot-btnl">{{u.addPlan}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="index.html#contact" class="ot-btn ot-btng">{{u.video}}</a></div>
 <div class="ot-facts"><div><b>{{priceTop}}</b></div><div><b>{{tr.dur}}</b> {{u.dur}}</div><div><b>{{minLbl}}</b> {{u.minBg}}</div></div>
 </div>
 <div class="ot-ph ot-phd ot-himg"><img src="{{tr.himg}}" alt="{{tr.name}}" width="1000" height="806"></div>
@@ -391,7 +391,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="ot-head"><p class="ot-eb">{{u.forEb}}</p><h2 class="ot-h2">{{tr.forH}}</h2></div>
 <div class="ot-fw ot-content"><sc-for list="{{forWho}}" as="f" hint-placeholder-count="3"><div class="ot-fwc"><div class="ot-ph ot-fwi"><sc-if value="{{f.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{f.img}}" alt="{{f.h}}" width="800" height="498" loading="lazy"></sc-if><sc-if value="{{f.noImg}}" hint-placeholder-val="{{ true }}"><span class="ot-phl">{{f.ph}}</span></sc-if></div><h3>{{f.h}}</h3><p>{{f.p}}</p></div></sc-for></div>
 <div class="ot-not">
-<div class="ot-head"><p class="ot-eb">{{u.notEb}}</p><h3 class="ot-h3" style="font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15">{{u.notH}}</h3><p style="font-size: 15px; color: #C3C8CE; margin-top: 4px">{{u.notP}}</p><a href="index.html" class="ot-btn ot-btng" style="align-self: flex-start; margin-top: 12px">{{u.book}}</a></div>
+<div class="ot-head"><p class="ot-eb">{{u.notEb}}</p><h3 class="ot-h3" style="font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15">{{u.notH}}</h3><p style="font-size: 15px; color: #C3C8CE; margin-top: 4px">{{u.notP}}</p><a href="index.html#contact" class="ot-btn ot-btng" style="align-self: flex-start; margin-top: 12px">{{u.book}}</a></div>
 <ul><sc-for list="{{tr.notWe}}" as="n" hint-placeholder-count="4"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M3.5 12.5l9-9"/></svg><span>{{n}}</span></li></sc-for></ul>
 </div>
 </div>

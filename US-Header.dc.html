@@ -69,19 +69,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="oh-svw"><a href="index.html" class="{{svcOn}}" aria-haspopup="true">{{t.svc}}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
 <div class="oh-ddw"><div class="oh-dd" role="menu">
 <sc-for list="{{t.cols}}" as="c" hint-placeholder-count="3"><div class="oh-ddc"><h4><a href="{{c.href}}">{{c.title}}</a><small>{{c.days}}</small></h4><sc-for list="{{c.items}}" as="it" hint-placeholder-count="5"><a href="{{it.h}}">{{it.l}}</a></sc-for></div></sc-for>
-<div class="oh-ddp"><div style="display: flex; flex-direction: column; gap: 8px"><b>{{t.ddEb}}</b><p>{{t.ddP}}</p></div><div><a href="index.html">{{t.video}}</a><a href="prices.html">{{t.prices}}</a></div></div>
+<div class="oh-ddp"><div style="display: flex; flex-direction: column; gap: 8px"><b>{{t.ddEb}}</b><p>{{t.ddP}}</p></div><div><a href="index.html#contact">{{t.video}}</a><a href="prices.html">{{t.prices}}</a></div></div>
 </div></div>
 </div>
 <sc-for list="{{t.nav}}" as="n" hint-placeholder-count="4"><a href="{{n.h}}" class="{{n.c}}" onClick="{{n.go}}">{{n.t}}</a></sc-for>
 </nav>
-<div class="oh-hr"><div class="oh-lang" role="group" aria-label="{{t.langA}}"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div><a href="index.html" class="oh-btn">{{t.cta}}</a><button type="button" class="oh-burger" aria-label="{{t.menu}}" onClick="{{openMenu}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
+<div class="oh-hr"><div class="oh-lang" role="group" aria-label="{{t.langA}}"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div><a href="index.html#planner" class="oh-btn">{{t.cta}}</a><button type="button" class="oh-burger" aria-label="{{t.menu}}" onClick="{{openMenu}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
 </header></div>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div class="oh-ov" onClick="{{closeMenu}}"></div>
 <div class="oh-menu" role="dialog" aria-label="{{t.menu}}"><div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px"><a href="index.html" class="oh-logo">Orion<span>Clinic</span></a><button type="button" class="oh-burger" style="display: flex" aria-label="{{t.close}}" onClick="{{closeMenu}}"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
 <nav aria-label="{{t.menu}}"><a href="index.html">{{t.home}}</a><sc-for list="{{t.cols}}" as="c" hint-placeholder-count="3"><a href="{{c.href}}" class="sub">{{c.title}}</a></sc-for><sc-for list="{{t.nav}}" as="n" hint-placeholder-count="4"><a href="{{n.h}}" onClick="{{n.go}}">{{n.t}}</a></sc-for></nav>
 <div class="oh-lang" role="group" aria-label="{{t.langA}}" style="align-self: flex-start"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div>
-<a href="index.html" class="oh-btn">{{t.cta}}</a></div>
+<a href="index.html#planner" class="oh-btn">{{t.cta}}</a></div>
 </sc-if>
 </div>
 </x-dc>
