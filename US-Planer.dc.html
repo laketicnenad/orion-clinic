@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion Clinic Miami · Visit planner</title>
+<script src="config.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+p,li,blockquote,figcaption,dd{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+body{margin:0}
+.op{--bg:#F7F7F6;--card:#FCFCFB;--ink:#16191C;--mut:#555B62;--ln:#D3D7DB;--ln2:#E3E6E9;--acc:#24406B;--accd:#1A3052;--accdd:#132440;--accl:#E4EAF2;--acc2:#C9D5E6;--dk:#16191C;--dk2:#1F2428;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--dacc:#9DB4D6;--bmut:#B9C5D8;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;color:var(--dtx);-webkit-font-smoothing:antialiased}
+.op *{box-sizing:border-box}
+.op :where(h3,p,ol,li){margin:0;padding:0;list-style:none}
+.op button{font:inherit;color:inherit;cursor:pointer}
+.op-pl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.op-form{background:var(--dk2);border:1px solid var(--dln);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:26px}
+.op-fs{display:flex;flex-direction:column;gap:12px}
+.op-fsh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.op-n{width:26px;height:26px;border-radius:50%;background:var(--dacc);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+.op-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:10px;background:var(--dk);gap:4px}
+.op-seg button{min-height:40px;border:0;border-radius:7px;background:none;font-size:14px;font-weight:500;color:var(--dmut);padding:6px 8px;line-height:1.25}
+.op-seg button.on{background:var(--dtx);color:var(--ink)}
+.op-seg button:not(.on):hover{color:var(--dtx)}
+.op-rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.op-rc button{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px;align-items:start;text-align:left;padding:12px 14px;min-height:62px;border-radius:10px;border:1px solid var(--dln);background:var(--dk)}
+.op-rc button:hover{border-color:#59616A}
+.op-rc button.on{border-color:var(--dacc);background:rgba(157,180,214,.1)}
+.op-rc b{display:block;font-size:14.5px;font-weight:500;line-height:1.3}
+.op-rc small{display:block;font-size:12.5px;color:var(--dmut);margin-top:4px}
+.op-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #59616A;position:relative;margin-top:1px}
+.op-rc button.on .op-radio{border-color:var(--dacc)}
+.op-rc button.on .op-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--dacc)}
+.op-fix{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--dacc);background:rgba(157,180,214,.1)}
+.op-fix b{display:block;font-size:16px;font-weight:600}
+.op-fix small{display:block;font-size:13px;color:var(--dmut);margin-top:2px}
+.op-sub{font-size:13.5px;font-weight:600;color:var(--dmut);margin-top:4px}
+.op-cmb{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--dln);background:var(--dk)}
+.op-cmb:hover{border-color:#59616A}
+.op-cmb.on{border-color:var(--dacc);background:rgba(157,180,214,.1)}
+.op-cmb b{display:block;font-size:15px;font-weight:600}
+.op-cmb small{display:block;font-size:13px;color:var(--dmut);margin-top:2px}
+.op-sw{width:40px;height:24px;border-radius:999px;background:#454D55;position:relative;flex:none;transition:background .2s var(--ei)}
+.op-sw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;transition:transform .2s var(--ei)}
+.op-cmb.on .op-sw{background:var(--dacc)}
+.op-cmb.on .op-sw i{transform:translateX(16px)}
+.op-hint{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--dmut);line-height:1.45}
+.op-hint .op-mk{color:var(--dacc);margin-top:4px}
+.op-sel{position:relative}
+.op-sel.open{z-index:30}
+.op-sel input{position:relative;z-index:32;width:100%;height:52px;border:1px solid var(--dln);border-radius:10px;background:var(--dk);padding:0 52px 0 48px;font:inherit;font-size:16px;color:var(--dtx)}
+.op-sel input::placeholder{color:#7C848C}
+.op-sel input:focus{outline:none;border-color:var(--dacc);box-shadow:0 0 0 3px rgba(157,180,214,.25)}
+.op-si{position:absolute;left:16px;top:50%;margin-top:-10px;color:var(--dacc);pointer-events:none;z-index:33}
+.op-cbb{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;z-index:33;color:var(--dacc);border-radius:8px}
+.op-cbb svg{transition:transform .2s var(--ei)}
+.op-sel.open .op-cbb svg{transform:rotate(180deg)}
+.op-cbo{position:fixed;inset:0;z-index:30}
+.op-cbl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:34;max-height:260px;overflow-y:auto;background:#1E2328;border:1px solid var(--dln);border-radius:12px;padding:6px;animation:opDrop .2s var(--ei) both}
+.op-cbl button{display:flex;width:100%;min-height:44px;align-items:center;border:0;background:none;border-radius:8px;padding:0 12px;font-size:16px;text-align:left;color:var(--dtx)}
+.op-cbl button:hover,.op-cbl button.on{background:rgba(157,180,214,.16)}
+.op-cbl button.on{font-weight:600}
+.op-cbn{padding:12px;font-size:14px;color:var(--dmut)}
+.op-dchips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.op-dchips button{height:44px;border-radius:8px;border:1px solid var(--dln);background:var(--dk);font-size:14px;color:var(--dtx);padding:0}
+.op-dchips button.lo{color:#7C848C;border-style:dashed}
+.op-dchips button:hover{border-color:var(--dacc)}
+.op-dchips button.on{background:var(--dtx);border-color:var(--dtx);color:var(--ink)}
+.op-check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px;position:relative}
+.op-check input{position:absolute;opacity:0;width:1px;height:1px}
+.op-box{width:22px;height:22px;border-radius:6px;border:1.5px solid #59616A;display:flex;align-items:center;justify-content:center;flex:none;color:transparent}
+.op-check input:checked+.op-box{background:var(--dacc);border-color:var(--dacc);color:var(--ink)}
+.op-check input:focus-visible+.op-box{box-shadow:0 0 0 3px rgba(157,180,214,.35)}
+.op-frow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--dln)}
+.op-cur{display:flex;padding:3px;border-radius:999px;background:var(--dk)}
+.op-cur button{border:0;background:none;height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dmut)}
+.op-cur button.on{background:var(--dtx);color:var(--ink)}
+.op-mail{width:100%;height:52px;border:1px solid var(--dln);border-radius:10px;background:var(--dk);padding:0 16px;font:inherit;font-size:16px;color:var(--dtx)}
+.op-mail::placeholder{color:#7C848C}
+.op-mail:focus{outline:none;border-color:var(--dacc);box-shadow:0 0 0 3px rgba(157,180,214,.25)}
+.op .op-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;border:1px solid var(--dtx);background:var(--dtx);color:var(--ink)}
+.op .op-btn:hover{background:#FFFFFF;border-color:#FFFFFF}
+.op-fnote{font-size:13px;color:var(--dmut);line-height:1.5;text-align:center}
+.op-ask{padding-top:4px}
+.op-fl{font-size:14px;font-weight:500;margin-top:4px}
+.op-a{color:var(--dacc);text-decoration:underline;border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.op-err{font-size:14px;color:#F2B8B5}
+.op-check{align-items:flex-start !important}
+.op-check .op-box{margin-top:2px}
+.op-sic{width:48px;height:48px;border-radius:50%;background:var(--dacc);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.op-sent b{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#FFFFFF}
+.op-sent p{color:var(--dmut)}
+.op-again{border:0;background:none;padding:0;color:var(--dacc);font-weight:500;text-decoration:underline;align-self:flex-start;min-height:44px}
+.op-sent{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:rgba(157,180,214,.14);color:var(--dtx);font-size:15px;line-height:1.45}
+.op-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.op-mk{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.op-mk i{position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor}
+.op-mk i:nth-child(1){left:1px;top:9px}.op-mk i:nth-child(2){left:5px;top:5px}.op-mk i:nth-child(3){left:9px;top:1px}
+.op-tk{background:var(--card);color:var(--ink);border-radius:20px;overflow:hidden}
+.op-tkh{background:var(--accd);color:var(--dtx);padding:24px 28px 26px;display:flex;flex-direction:column;gap:22px}
+.op-tkt{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bmut)}
+.op-tkt b{color:#FFFFFF;font-weight:500;letter-spacing:.04em;font-size:14px}
+.op-tktt h3{font-size:30px;font-weight:500;letter-spacing:-.035em;line-height:1.1;color:#FFFFFF}
+.op-tkr{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:16px;color:var(--bmut)}
+.op-tkri{width:32px;height:32px;border-radius:50%;background:rgba(233,235,237,.12);display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex:none}
+.op-sign{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid rgba(233,235,237,.16)}
+.op-av{width:40px;height:40px;border-radius:50%;flex:none;background:linear-gradient(160deg,#8C96A1,#5A646E);position:relative;overflow:hidden}.op-av>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.op-sign b{display:block;font-size:15px;font-weight:600;color:#FFFFFF}
+.op-sign em{display:block;font-style:normal;font-size:13px;color:var(--bmut)}
+.op-tkm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 28px;gap:16px;border-bottom:1px solid var(--ln2)}
+.op-tkm div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.op-tkm div>span{font-size:13px;color:var(--mut)}
+.op-tkm b{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.op-tkb{padding:22px 28px;display:flex;flex-direction:column;gap:12px}
+.op-lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.op-warn{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--accl);color:var(--accdd);font-size:15px;line-height:1.45}
+.op-warn b{font-weight:600}
+.op-warn button{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#FFFFFF;font-size:15px;font-weight:500}
+.op-days{display:flex;flex-direction:column;position:relative}
+.op-days::before{content:"";position:absolute;left:6px;top:18px;bottom:18px;width:1px;background:var(--ln)}
+.op-day{position:relative;display:grid;grid-template-columns:28px 76px minmax(0,1fr);gap:8px;align-items:start;padding:10px 0;font-size:15px;line-height:1.45}
+.op-day+.op-day{border-top:1px solid var(--ln2)}
+.op-day .op-mk{color:var(--acc);background:var(--card);margin-top:4px}
+.op-dlb{font-size:12.5px;font-weight:600;color:var(--accd);background:var(--accl);border-radius:999px;padding:2px 10px;justify-self:start;margin-top:1px;white-space:nowrap}
+.op-anA .op-day,.op-anA .op-warn{animation:opUp .3s var(--ei) both}.op-anB .op-day,.op-anB .op-warn{animation:opUp2 .3s var(--ei) both}
+.op-day:nth-child(2){animation-delay:50ms !important}.op-day:nth-child(3){animation-delay:100ms !important}.op-day:nth-child(4){animation-delay:150ms !important}.op-day:nth-child(5){animation-delay:200ms !important}.op-day:nth-child(n+6){animation-delay:250ms !important}
+.op-note2{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:14px;color:var(--mut);line-height:1.45}
+.op-note2 .op-mk{color:var(--acc);margin-top:4px}
+.op-tkf{padding:20px 28px 26px;border-top:1px solid var(--ln2);display:flex;flex-direction:column;gap:14px}
+.op-price b{display:block;white-space:nowrap;font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:6px;color:var(--accd)}
+.op-rows{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--ln2)}
+.op-rows div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ln2);font-size:14.5px}
+.op-rows div>span{color:var(--mut)}
+.op-rows b{font-size:14.5px !important;font-weight:600 !important;margin:0 !important;color:var(--ink) !important;letter-spacing:0 !important;white-space:nowrap}
+.op-xl{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.4}
+.op-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px}
+.op-bars span{height:5px;border-radius:3px;background:var(--ln2);position:relative;overflow:hidden}
+.op-bars span.on i{position:absolute;inset:0;background:var(--acc);transform-origin:left center;animation:opBar .5s var(--ei) both}
+.op-barl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}
+.op-tkn{grid-column:1/-1;font-size:13px;color:var(--mut);line-height:1.5}
+@keyframes opUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes opUp2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes opDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes opBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.op *{animation:none !important;transition:none !important}}
+.op-send{display:flex;flex-direction:column;gap:16px}
+.op-send-m{display:none;background:var(--dk2);border:1px solid var(--dln);border-radius:20px;padding:20px}
+@media (max-width:900px){.op-pl{grid-template-columns:minmax(0,1fr)}.op-send-d{display:none}.op-send-m{display:flex}}
+@media (max-width:768px){
+.op{font-size:16px}
+.op-form{padding:20px;gap:22px}
+.op-rc{grid-template-columns:minmax(0,1fr)}
+.op-tkh{padding:20px}
+.op-tktt h3{font-size:24px}
+.op-tkm{grid-template-columns:minmax(0,1fr);padding:16px 20px}
+.op-tkb{padding:20px}
+.op-day{grid-template-columns:24px minmax(0,1fr);gap:4px 8px}
+.op-day .op-mk{grid-row:1/3}
+.op-tkf{grid-template-columns:minmax(0,1fr);padding:20px}
+}
+.op-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+.op-btn[disabled]{opacity:.7;cursor:progress}
+.op-sacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.op-sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;font-size:14.5px;font-weight:500;border:1px solid rgba(233,235,237,.32);background:rgba(233,235,237,.08);color:var(--dtx) !important;text-decoration:none}
+.op-sbtn:hover{background:rgba(233,235,237,.16)}
+.op-sbtnl{background:var(--dtx);border-color:var(--dtx);color:var(--ink) !important}
+.op-sbtnl:hover{background:#FFFFFF}
+.op-fin{display:block;font-size:14px;font-weight:500;color:var(--dacc,#9DB4D6);margin-top:4px}
+@media (max-width:600px){.op-seg4{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="op">
+<div class="op-pl">
+<form class="op-form" aria-label="{{u.title}}" onSubmit="{{submit}}">
+
+<div class="op-fs">
+<p class="op-fsh"><span class="op-n">1</span>{{u.f1}}</p>
+<sc-if value="{{free}}" hint-placeholder-val="{{ true }}">
+<div class="op-seg" role="tablist"><sc-for list="{{areaTabs}}" as="a" hint-placeholder-count="3"><button type="button" role="tab" class="{{a.cls}}" aria-selected="{{a.sel}}" onClick="{{a.pick}}">{{a.k}}</button></sc-for></div>
+<div class="op-rc" role="radiogroup" aria-label="{{u.f1}}"><sc-for list="{{treatCards}}" as="t" hint-placeholder-count="4"><button type="button" role="radio" class="{{t.cls}}" aria-checked="{{t.sel}}" onClick="{{t.pick}}"><span><b>{{t.k}}</b><small>{{t.min}}</small></span><span class="op-radio"></span></button></sc-for></div>
+</sc-if>
+<sc-if value="{{fixed}}" hint-placeholder-val="{{ false }}">
+<div class="op-fix"><div><b>{{tName}}</b><small>{{tSub}}</small></div><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="#9DB4D6" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></div>
+<sc-if value="{{hasVar}}" hint-placeholder-val="{{ false }}"><div class="op-seg" role="radiogroup" aria-label="{{u.variant}}"><sc-for list="{{varBtns}}" as="v" hint-placeholder-count="2"><button type="button" role="radio" class="{{v.cls}}" aria-checked="{{v.sel}}" onClick="{{v.pick}}">{{v.k}}</button></sc-for></div></sc-if>
+</sc-if>
+<sc-if value="{{hasCombo}}" hint-placeholder-val="{{ false }}">
+<p class="op-sub">{{u.combo}}</p>
+<sc-for list="{{combos}}" as="k" hint-placeholder-count="1"><button type="button" role="switch" aria-checked="{{k.sel}}" class="{{k.cls}}" onClick="{{k.toggle}}"><span><b>{{k.name}}</b><small>{{k.sub}}</small></span><span class="op-sw" aria-hidden="true"><i></i></span></button></sc-for>
+<p class="op-hint"><span class="op-mk"><i></i><i></i><i></i></span><span>{{comboNote}}</span></p>
+</sc-if>
+</div>
+
+<div class="op-fs">
+<p class="op-fsh"><span class="op-n">2</span>{{u.f2}}</p>
+<div class="op-seg op-seg4" role="radiogroup" aria-label="{{u.f2}}"><sc-for list="{{origBtns}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.sel}}" onClick="{{o.pick}}">{{o.k}}</button></sc-for></div>
+<sc-if value="{{showCity}}" hint-placeholder-val="{{ true }}">
+<div class="{{cityCls}}"><span class="op-si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><label class="op-sr" for="op-city">{{u.city}}</label><input id="op-city" type="text" role="combobox" aria-expanded="{{cityExp}}" autocomplete="off" value="{{city}}" placeholder="{{cityP}}" onFocus="{{cityFocus}}" onClick="{{cityFocus}}" onInput="{{cityInput}}"><button type="button" class="op-cbb" aria-label="{{u.showAll}}" onClick="{{cityToggle}}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button>
+<sc-if value="{{cityOpen}}" hint-placeholder-val="{{ false }}"><div class="op-cbo" onClick="{{cityClose}}"></div><div class="op-cbl" role="listbox"><sc-for list="{{cityList}}" as="c" hint-placeholder-count="6"><button type="button" role="option" class="{{c.cls}}" aria-selected="{{c.sel}}" onClick="{{c.pick}}">{{c.k}}</button></sc-for><sc-if value="{{cityNone}}" hint-placeholder-val="{{ false }}"><p class="op-cbn">{{u.cityNone}}</p></sc-if></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showStay}}" hint-placeholder-val="{{ false }}"><p class="op-sub">{{u.stayQ}}</p><div class="op-seg" role="radiogroup" aria-label="{{u.stayQ}}"><sc-for list="{{stayBtns}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.sel}}" onClick="{{o.pick}}">{{o.k}}</button></sc-for></div></sc-if>
+<p class="op-hint"><span class="op-mk"><i></i><i></i><i></i></span><span>{{origHint}}</span></p>
+</div>
+
+<div class="op-fs">
+<p class="op-fsh"><span class="op-n">3</span>{{step3}}</p>
+<sc-if value="{{isStay}}" hint-placeholder-val="{{ true }}">
+<div class="op-dchips" role="radiogroup" aria-label="{{u.f3}}"><sc-for list="{{dayChips}}" as="c" hint-placeholder-count="14"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.sel}}" aria-label="{{c.aria}}" onClick="{{c.pick}}">{{c.n}}</button></sc-for></div>
+<p class="op-hint"><span class="op-mk"><i></i><i></i><i></i></span><span>{{minHint}}</span></p>
+<label class="op-check"><input type="checkbox" checked="{{comp}}" onChange="{{toggleComp}}"><span class="op-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span><span>{{u.comp}}</span></label>
+</sc-if>
+<sc-if value="{{isVisits}}" hint-placeholder-val="{{ false }}">
+<p class="op-hint"><span class="op-mk"><i></i><i></i><i></i></span><span>{{visitsHint}}</span></p>
+<sc-if value="{{showNight}}" hint-placeholder-val="{{ false }}"><label class="op-check"><input type="checkbox" checked="{{night}}" onChange="{{toggleNight}}"><span class="op-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span><span>{{u.night}}</span></label></sc-if>
+</sc-if>
+</div>
+
+<div class="op-send op-send-d">
+<sc-if value="{{askBtn}}" hint-placeholder-val="{{ true }}"><div class="op-fs"><button type="button" class="op-btn" onClick="{{openSend}}">{{u.send}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="op-fnote">{{u.fnote}}</p></div></sc-if>
+<sc-if value="{{askForm}}" hint-placeholder-val="{{ false }}"><div class="op-fs op-ask">
+<p class="op-sub" style="margin-top: 0">{{u.askH}}</p>
+<label class="op-fl" for="op-name">{{u.name}}</label><input id="op-name" class="op-mail" type="text" autocomplete="name" placeholder="{{u.nameP}}" onInput="{{onName}}">
+<label class="op-fl" for="op-mail">{{u.email}}</label><input id="op-mail" class="op-mail" type="email" autocomplete="email" placeholder="{{u.emailP}}" onInput="{{onMail}}"><input type="text" name="website" id="op-hp" class="op-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="op-check"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}"><span class="op-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span><span>{{u.consent}} <button type="button" class="op-a" onClick="{{openPolicy}}">{{u.policy}}</button></span></label>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><p class="op-err" role="alert">{{errText}}</p></sc-if>
+<button type="button" class="op-btn" onClick="{{sendNow}}" disabled="{{sending}}" aria-busy="{{busy}}">{{sendLbl}}</button>
+</div></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="op-sent" role="status"><span class="op-sic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>{{u.sentH}}</b><p>{{sentText}}</p><sc-if value="{{hasRes}}" hint-placeholder-val="{{ false }}"><div class="op-sacts"><a href="{{resLink}}" target="_blank" rel="noopener" class="op-sbtn op-sbtnl">{{u.openPlan}}</a><a href="{{resWa}}" target="_blank" rel="noopener" class="op-sbtn">{{waLbl}}</a></div></sc-if><button type="button" class="op-again" onClick="{{again}}">{{u.again}}</button></div></sc-if>
+</div>
+</form>
+
+<article class="op-tk" aria-live="polite" aria-label="{{u.kind}}">
+<div class="op-tkh">
+<div class="op-tkt"><span style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="16" r="2.6" fill="#9DB4D6"/><circle cx="11" cy="11" r="2.6" fill="#9DB4D6"/><circle cx="18" cy="6" r="2.6" fill="#9DB4D6"/></svg>{{u.kind}}</span><b>{{code}}</b></div>
+<div class="op-tktt"><h3>{{planName}}</h3><p class="op-tkr"><span class="op-tkri"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>{{route}}</p></div>
+<div class="op-sign"><sc-if value="{{hasSign}}" hint-placeholder-val="{{ false }}"><span class="op-av"><img src="{{signImg}}" alt="{{signName}}" width="80" height="80" loading="lazy"></span></sc-if><span><b>{{signLine}}</b><em>{{u.signS}}</em></span></div>
+</div>
+<div class="op-tkm"><div><span>{{u.mDoc}}</span><b>{{docName}}</b></div><div><span>{{u.mStay}}</span><b>{{stayLbl}}</b></div><div><span>{{u.mCtrl}}</span><b>{{ctrlLbl}}</b></div></div>
+<div class="op-tkb {{anCls}}">
+<p class="op-lb">{{listLb}}</p>
+<sc-if value="{{warn}}" hint-placeholder-val="{{ false }}"><div class="op-warn" role="status"><span><b>{{warnText}}</b> {{u.warnP}}</span><button type="button" onClick="{{extend}}">{{extendLbl}}</button></div></sc-if>
+<sc-if value="{{noWarn}}" hint-placeholder-val="{{ true }}"><ol class="op-days"><sc-for list="{{days}}" as="d" hint-placeholder-count="3"><li class="op-day"><span class="op-mk"><i></i><i></i><i></i></span><span class="op-dlb">{{d.lbl}}</span><span>{{d.t}}</span></li></sc-for></ol></sc-if>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><p class="op-note2"><span class="op-mk"><i></i><i></i><i></i></span><span>{{planNote}}</span></p></sc-if>
+</div>
+<div class="op-tkf">
+<div class="op-price"><span class="op-lb">{{u.est}}</span><b>{{price}}</b><span class="op-fin">{{finTxt}}</span><div class="op-rows"><sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><div><span>{{r.k}}</span><b>{{r.v}}</b></div></sc-for></div><div class="op-xl"><sc-for list="{{extras}}" as="x" hint-placeholder-count="1"><span>{{x}}</span></sc-for></div></div>
+
+<p class="op-tkn">{{u.note}}</p>
+</div>
+</article>
+<div class="op-send op-send-m">
+<sc-if value="{{askBtn}}" hint-placeholder-val="{{ true }}"><div class="op-fs"><button type="button" class="op-btn" onClick="{{openSend}}">{{u.send}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="op-fnote">{{u.fnote}}</p></div></sc-if>
+<sc-if value="{{askForm}}" hint-placeholder-val="{{ false }}"><div class="op-fs op-ask">
+<p class="op-sub" style="margin-top: 0">{{u.askH}}</p>
+<label class="op-fl" for="op-name-m">{{u.name}}</label><input id="op-name-m" class="op-mail" type="text" autocomplete="name" placeholder="{{u.nameP}}" onInput="{{onName}}">
+<label class="op-fl" for="op-mail-m">{{u.email}}</label><input id="op-mail-m" class="op-mail" type="email" autocomplete="email" placeholder="{{u.emailP}}" onInput="{{onMail}}"><input type="text" name="website" id="op-hp-m" class="op-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="op-check"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}"><span class="op-box"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span><span>{{u.consent}} <button type="button" class="op-a" onClick="{{openPolicy}}">{{u.policy}}</button></span></label>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><p class="op-err" role="alert">{{errText}}</p></sc-if>
+<button type="button" class="op-btn" onClick="{{sendNow}}" disabled="{{sending}}" aria-busy="{{busy}}">{{sendLbl}}</button>
+</div></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="op-sent" role="status"><span class="op-sic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>{{u.sentH}}</b><p>{{sentText}}</p><sc-if value="{{hasRes}}" hint-placeholder-val="{{ false }}"><div class="op-sacts"><a href="{{resLink}}" target="_blank" rel="noopener" class="op-sbtn op-sbtnl">{{u.openPlan}}</a><a href="{{resWa}}" target="_blank" rel="noopener" class="op-sbtn">{{waLbl}}</a></div></sc-if><button type="button" class="op-again" onClick="{{again}}">{{u.again}}</button></div></sc-if>
+</div>
+</div>
+<sc-if value="{{policy}}" hint-placeholder-val="{{ false }}"><dc-import name="US-Privatnost" lang="{{lang}}" on-close="{{closePolicy}}" hint-size="100%,1px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"treat":{"editor":"enum","options":["","fue","dhi","brada","prpk","blef","rino","grudi","lipo","abdo","face","usi","fil","bore","hifu","booster","laser","prpl"],"default":""},"lang":{"editor":"enum","options":["en","es"],"default":"en"},"$preview":{"width":1100,"height":980}}'>
+/* Sva pravila planera su ovde, na jednom mestu: tretman, dani, cena, kombinacije, kontrole. */
+var ORION_US_URL = ''; /* new US Apps Script URL goes here */
+var ORION_API = (typeof window !== 'undefined' && window.ORION_US_API) || ORION_US_URL || 'https://script.google.com/macros/s/AKfycbwQwi5fveArJJKf53sL465DHeJrS8rXKdWeRlyqoq2XX-jSFeTkoeG4XkWv0fCTLVMo/exec';
+var OP_T = [
+  { id: 'bore', a: 0, en: 'Botox (wrinkle relaxer)', es: 'Botox (relajante de arrugas)', lo: 350, hi: 650, min: 1, kind: 'med', doc: 'mila', c: ['fil', 'booster'] },
+  { id: 'fil', a: 0, en: 'Dermal fillers', es: 'Rellenos dérmicos', lo: 650, hi: 900, syr: true, min: 1, kind: 'med', doc: 'mila', c: ['bore', 'hifu'] },
+  { id: 'hifu', a: 0, en: 'HIFU skin tightening', es: 'HIFU para tensar la piel', lo: 1500, hi: 3000, min: 1, kind: 'med', doc: 'mila', c: ['fil', 'bore'] },
+  { id: 'booster', a: 0, en: 'Skin boosters', es: 'Skin boosters', lo: 450, hi: 700, min: 1, kind: 'med', doc: 'mila', c: ['bore', 'laser'] },
+  { id: 'laser', a: 0, en: 'Fractional laser', es: 'Láser fraccionado', lo: 800, hi: 1500, min: 1, kind: 'med', doc: 'mila', c: ['booster'] },
+  { id: 'prpl', a: 0, en: 'PRP facial', es: 'PRP facial', lo: 600, hi: 900, min: 1, kind: 'med', doc: 'mila', c: ['fil', 'bore'] },
+  { id: 'blef', a: 1, en: 'Eyelid surgery', es: 'Cirugía de párpados', lo: 6500, hi: 9000, min: 7, kind: 'surg', doc: 'marko', c: ['rino'], last: ['Retiro de puntos y control', 'Stitches out and check-up'] },
+  { id: 'rino', a: 1, en: 'Rhinoplasty', es: 'Rinoplastia', lo: 9500, hi: 13000, min: 8, kind: 'surg', doc: 'marko', c: ['blef'], last: ['Retiro de férula y control', 'Splint off and check-up'] },
+  { id: 'grudi', a: 1, en: 'Breast augmentation', es: 'Aumento de senos', lo: 8500, hi: 12000, min: 7, kind: 'surg', doc: 'jelena', c: ['lipo', 'bore', 'fil'], last: ['Control de incisión e implantes', 'Incision and implant check-up'] },
+  { id: 'lipo', a: 1, en: 'Liposuction', es: 'Liposucción', lo: 7000, hi: 11000, min: 7, kind: 'surg', doc: 'jelena', c: ['grudi', 'bore', 'fil'], last: ['Control de zonas y faja', 'Areas and garment check-up'] },
+  { id: 'abdo', a: 1, en: 'Tummy tuck', es: 'Abdominoplastia', lo: 11000, hi: 15000, min: 9, kind: 'surg', doc: 'jelena', c: ['bore', 'fil'], last: ['Retiro de puntos y control', 'Stitches out and check-up'] },
+  { id: 'face', a: 1, en: 'Facelift', es: 'Lifting facial', lo: 15000, hi: 22000, min: 9, kind: 'surg', doc: 'marko', c: [], last: ['Retiro de puntos y control', 'Stitches out and check-up'] },
+  { id: 'usi', a: 1, en: 'Ear surgery', es: 'Cirugía de orejas', lo: 6500, hi: 8500, min: 7, kind: 'surg', doc: 'marko', c: [], last: ['Retiro de vendaje y control', 'Bandage off and check-up'] },
+  { id: 'fue', a: 2, en: 'FUE hair transplant', es: 'Trasplante de cabello FUE', lo: 6000, hi: 12000, min: 2, kind: 'hair', doc: 'stefan', c: [], v: 'kosa' },
+  { id: 'dhi', a: 2, en: 'DHI hair transplant', es: 'Trasplante de cabello DHI', lo: 8000, hi: 14000, min: 2, kind: 'hair', doc: 'stefan', c: [], v: 'kosa' },
+  { id: 'brada', a: 2, en: 'Beard and brows', es: 'Barba y cejas', lo: 6000, hi: 9000, min: 2, kind: 'hair', doc: 'stefan', c: [] },
+  { id: 'prpk', a: 2, en: 'PRP for hair', es: 'PRP para el cabello', lo: 1500, hi: 2400, min: 1, kind: 'med', doc: 'stefan', c: [], per3: true }
+];
+var OP_DOC = { mila: 'Mila Torres, NP', marko: 'Dr. Mark Hayes', jelena: 'Dr. Jennifer Cole', stefan: 'Dr. Steven Park' };
+var OP_CITY = {
+  rs: ['Orlando', 'Tampa', 'Jacksonville', 'Fort Lauderdale', 'West Palm Beach', 'Naples', 'Fort Myers', 'Sarasota', 'Tallahassee', 'Gainesville', 'Pensacola', 'Key West', 'Boca Raton', 'Daytona Beach', 'St. Petersburg'],
+  us: ['New York', 'Chicago', 'Atlanta', 'Houston', 'Dallas', 'Los Angeles', 'Boston', 'Washington, DC', 'Philadelphia', 'Charlotte', 'Nashville', 'Phoenix', 'Denver', 'Seattle', 'San Francisco', 'Las Vegas', 'New Orleans', 'Detroit', 'Minneapolis', 'San Juan'],
+  int: [['Toronto', 'Toronto'], ['Montreal', 'Montreal'], ['Ciudad de México', 'Mexico City'], ['Bogotá', 'Bogotá'], ['Medellín', 'Medellín'], ['Caracas', 'Caracas'], ['São Paulo', 'São Paulo'], ['Buenos Aires', 'Buenos Aires'], ['Santiago', 'Santiago'], ['Lima', 'Lima'], ['Santo Domingo', 'Santo Domingo'], ['Panamá', 'Panama City'], ['San José', 'San José'], ['Londres', 'London'], ['Madrid', 'Madrid'], ['París', 'Paris'], ['Nassau', 'Nassau'], ['Kingston', 'Kingston']]
+};
+var OP_U = {
+  en: { title: 'Visit planner', f1: 'Treatment', variant: 'Method', combo: 'You can add', f2: 'Where are you coming from?', city: 'City', showAll: 'Show all', cityNone: 'Not on the list. Just type your city.', stayQ: 'How do you want to come?', f3: 'Days in Miami', f3v: 'Clinic visits', comp: 'I’m bringing a companion', night: 'I’ll spend the first night after surgery in a recovery suite', email: 'Email', emailP: 'name@example.com', name: 'Full name', nameP: 'Your name', askH: 'Where should we send your plan?', consent: 'I agree that Orion Clinic may use these details only to send my plan and reply.', policy: 'Privacy Policy', err: 'Please check the box so we can send your plan.', errF: 'Please enter your name and a valid email.', sendNow: 'Send my plan', sending: 'Sending...', openPlan: 'Open my plan', waTo: 'Text {d} on WhatsApp', signAny: 'A coordinator reviews your plan', errMany: 'We already sent a few plans to this email. Please text us or reach us on WhatsApp.', errFail: 'Your plan didn’t go through. Please try again, or text us.', send: 'Email me my plan', fnote: 'Your plan arrives by email, with a link to your plan page.',
+    kind: 'Your visit plan', signS: 'Patient coordinator · English & Spanish', sign: 'Reviewed by', mDoc: 'Provider', mStay: 'Recovery suite', mCtrl: 'Virtual follow-ups', lDays: 'Day by day', lVisits: 'Clinic visits', warnP: 'We build your plan once you pick enough days.', est: 'Estimated total', rTreat: 'Treatment', rApt: 'Recovery suite: ', rNight: 'Recovery suite, first night after surgery', rTransfer: 'Airport pickup and private car', inPrice: 'included', pkgX: 'A Studio suite for {n} is part of the procedure price. Extra nights and a Suite are added.',
+    note: 'Your surgeon confirms the treatment, length of stay and final price after your consultation. Recovery times are general and follow your provider’s advice.',
+    fin: 'or from {x}/mo with patient financing',
+    areas: ['Aesthetic Medicine', 'Plastic Surgery', 'Hair Restoration'], oBg: 'Miami area', oRs: 'Elsewhere in Florida', oUs: 'Another US state', oInt: 'International', sStay: 'I’ll stay in Miami', sVisits: 'Just for the procedure and check-ups',
+    pRs: 'Type your city, for example Orlando', pUs: 'Type your city, for example New York', pInt: 'Type your city, for example Toronto',
+    hBg: 'You’re local, so you only come in for the procedure and check-ups. No suite or ride needed.', hRsStay: 'Your recovery suite is in the price, and parking at the suite is included.', hRsVisits: 'You come in for the procedure and check-ups and recover at home in between.', hMed: 'The treatment takes up to 90 minutes, so you can go home the same day.',
+    hInt: 'Airport pickup, a private car to every appointment and your recovery suite are in the price.', hUs: 'Fly into MIA, we pick you up. Rides and your recovery suite are in the price.', hMedInt: 'Airport pickup is in the price. If you stay longer, we add a suite per night to your total.',
+    day: 'Day ', min: 'at least', minHint: 'At least {n} in Miami. Shorter options are dashed.', need: 'This plan needs at least {n} in Miami.', extend: 'Change to ',
+    visitsHint: 'The planner sets your visits around your check-ups. Your coordinator confirms the dates.', visitsN: ' visits', visitsN1: '1 visit', visitsN5: ' visits', cSurg: '+1 day', cMed: 'same day', cFirst: 'on day one, before surgery', comboNote: 'We only combine treatments our surgeons approve.',
+    aRs: 'Drive in and check in · ', aIntI: 'Land at MIA, pickup and check-in · ', aMedI: 'Arrive at the clinic · ',
+    s1: 'Pre-op visit and labs', s2: 'Surgery: ', s3: 'Rest and check-up', sMid: 'Recovery in your suite', home: ' · fly home', h1: 'Arrival and consultation', h12: 'Consultation and procedure: ', hLast: 'First wash and check-up', h2Last: 'Check-up and aftercare plan', hRest: 'Rest in your suite', m1: 'Consultation and treatment: ', mFree: 'Free day in Miami', mLast: 'Head home', vCtrl: 'Check-up', vFirst: ' · ',
+    nightNote: 'We recommend spending the first night after surgery in a recovery suite, with an aftercare nurse on call 24/7.',
+    stNone: 'No suite needed', stNight: 'Studio suite, first night', ctrlSurg: 'Day 14 and day 30', ctrlHair: 'Day 7 and 30, months 6 and 12', ctrlMed: 'By video, as needed',
+    syrX: 'Filler price is per syringe.', per3: 'Price covers 3 sessions.', inBg: ' in Miami', nb: 'Miami',
+    sent: 'It arrives by email, with a link to your plan page. Don’t see it? Check your spam folder. {k} will reach out within 24 hours.', sentH: 'Your plan is on its way.', again: 'Make a new plan' },
+  es: { title: 'Planificador de visita', f1: 'Tratamiento', variant: 'Método', combo: 'Puedes sumar', f2: '¿Desde dónde vienes?', city: 'Ciudad', showAll: 'Ver todas', cityNone: 'No está en la lista. Escribe tu ciudad.', stayQ: '¿Cómo quieres venir?', f3: 'Días en Miami', f3v: 'Visitas a la clínica', comp: 'Voy con un acompañante', night: 'Pasaré la primera noche después de la cirugía en una suite de recuperación', email: 'Email', emailP: 'nombre@ejemplo.com', name: 'Nombre completo', nameP: 'Tu nombre', askH: '¿A dónde te enviamos tu plan?', consent: 'Acepto que Orion Clinic use estos datos solo para enviar mi plan y responderme.', policy: 'Política de privacidad', err: 'Marca la casilla para que podamos enviar tu plan.', errF: 'Escribe tu nombre y un email válido.', sendNow: 'Enviar mi plan', sending: 'Enviando...', openPlan: 'Abrir mi plan', waTo: 'Escribe a {d} por WhatsApp', signAny: 'Una coordinadora revisa tu plan', errMany: 'Ya enviamos varios planes a este email. Escríbenos por texto o WhatsApp.', errFail: 'Tu plan no se envió. Inténtalo de nuevo o escríbenos por texto.', send: 'Envíame mi plan', fnote: 'Tu plan llega por email, con un enlace a la página de tu plan.',
+    kind: 'Tu plan de visita', signS: 'Coordinadora de pacientes · inglés y español', sign: 'Lo revisa', mDoc: 'Especialista', mStay: 'Suite de recuperación', mCtrl: 'Controles virtuales', lDays: 'Día por día', lVisits: 'Visitas a la clínica', warnP: 'Armamos tu plan cuando eliges suficientes días.', est: 'Total estimado', rTreat: 'Tratamiento', rApt: 'Suite de recuperación: ', rNight: 'Suite de recuperación, primera noche después de la cirugía', rTransfer: 'Recogida en el aeropuerto y auto privado', inPrice: 'incluido', pkgX: 'Una Studio suite por {n} es parte del precio. Las noches extra y la Suite se suman.',
+    note: 'Tu cirujano confirma el tratamiento, los días de estadía y el precio final después de tu consulta. Los tiempos de recuperación son generales y siguen las indicaciones de tu especialista.',
+    fin: 'o desde {x}/mes con financiamiento',
+    areas: ['Medicina Estética', 'Cirugía Plástica', 'Restauración Capilar'], oBg: 'Área de Miami', oRs: 'Otra parte de Florida', oUs: 'Otro estado de EE. UU.', oInt: 'Internacional', sStay: 'Me quedo en Miami', sVisits: 'Solo para el procedimiento y controles',
+    pRs: 'Escribe tu ciudad, por ejemplo Orlando', pUs: 'Escribe tu ciudad, por ejemplo Nueva York', pInt: 'Escribe tu ciudad, por ejemplo Bogotá',
+    hBg: 'Vives cerca, así que solo vienes al procedimiento y a los controles. No necesitas suite ni traslado.', hRsStay: 'Tu suite de recuperación está en el precio, y el estacionamiento en la suite está incluido.', hRsVisits: 'Vienes al procedimiento y a los controles y te recuperas en casa entre ellos.', hMed: 'El tratamiento dura hasta 90 minutos, así que puedes volver a casa el mismo día.',
+    hInt: 'La recogida en el aeropuerto, un auto privado a cada cita y tu suite de recuperación están en el precio.', hUs: 'Vuela a MIA y te recogemos. Los traslados y tu suite están en el precio.', hMedInt: 'La recogida en el aeropuerto está en el precio. Si te quedas más, sumamos una suite por noche.',
+    day: 'Día ', min: 'mínimo', minHint: 'Mínimo {n} en Miami. Las opciones más cortas tienen borde punteado.', need: 'Este plan necesita mínimo {n} en Miami.', extend: 'Cambiar a ',
+    visitsHint: 'El planificador ordena tus visitas según tus controles. Tu coordinadora confirma las fechas.', visitsN: ' visitas', visitsN1: '1 visita', visitsN5: ' visitas', cSurg: '+1 día', cMed: 'mismo día', cFirst: 'el primer día, antes de la cirugía', comboNote: 'Solo combinamos tratamientos que aprueban nuestros cirujanos.',
+    aRs: 'Llegas en auto y te registras · ', aIntI: 'Llegada a MIA, recogida y registro · ', aMedI: 'Llegada a la clínica · ',
+    s1: 'Visita preoperatoria y análisis', s2: 'Cirugía: ', s3: 'Descanso y control', sMid: 'Recuperación en tu suite', home: ' · regreso a casa', h1: 'Llegada y consulta', h12: 'Consulta y procedimiento: ', hLast: 'Primer lavado y control', h2Last: 'Control y plan de cuidados', hRest: 'Descanso en tu suite', m1: 'Consulta y tratamiento: ', mFree: 'Día libre en Miami', mLast: 'Regreso a casa', vCtrl: 'Control', vFirst: ' · ',
+    nightNote: 'Recomendamos pasar la primera noche después de la cirugía en una suite de recuperación, con una enfermera de guardia 24/7.',
+    stNone: 'Sin suite', stNight: 'Studio suite, primera noche', ctrlSurg: 'Día 14 y día 30', ctrlHair: 'Día 7 y 30, meses 6 y 12', ctrlMed: 'Por video, si hace falta',
+    syrX: 'El precio del relleno es por jeringa.', per3: 'El precio cubre 3 sesiones.', inBg: ' en Miami', nb: 'Miami',
+    sent: 'Llega por email, con un enlace a la página de tu plan. ¿No lo ves? Revisa tu carpeta de spam. {k} te contactará en 24 horas.', sentH: 'Tu plan está en camino.', again: 'Hacer un plan nuevo' }
+};
+var opNorm = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj').trim(); };
+var opById = function (id) { for (var i = 0; i < OP_T.length; i++) if (OP_T[i].id === id) return OP_T[i]; return null; };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { area: 2, pick: 'fue', orig: 'int', travel: 'fly', rsMode: 'stay', days: null, comp: false, night: true, combo: {}, cur: 'usd', city: '', cityQ: '', cityOpen: false, sent: false, ask: false, consent: false, err: false, sending: false, res: null, run: 0, lastTreat: props.treat || '' };
+  }
+  componentDidMount() {
+    var self = this, kod = '';
+    try { var m = /[?&]izmeni=([^&#]+)/.exec(window.location.search || ''); kod = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (e) {}
+    if (!kod) return;
+    fetch(ORION_API + '?akcija=plan&kod=' + encodeURIComponent(kod)).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.plan) return;
+      var st = d.plan.stanje || {}, keys = ['area', 'pick', 'orig', 'travel', 'rsMode', 'days', 'comp', 'night', 'combo', 'cur', 'city'], np = { ask: true, sent: false, res: null, run: self.state.run + 1 };
+      keys.forEach(function (k) { if (st[k] !== undefined && st[k] !== null && st[k] !== '') np[k] = st[k]; });
+      if (st.days === null) np.days = null;
+      if (typeof np.area === 'string') np.area = parseInt(np.area, 10) || 0;
+      if (typeof np.days === 'string') np.days = parseInt(np.days, 10) || null;
+      ['comp', 'night'].forEach(function (k) { if (typeof np[k] === 'string') np[k] = np[k] === 'true'; });
+      if (np.combo && typeof np.combo !== 'object') { try { np.combo = JSON.parse(np.combo); } catch (e) { np.combo = {}; } }
+      self._name = String(d.plan.ime || '');
+      self.setState(np, function () {
+        setTimeout(function () {
+          ['op-name', 'op-name-m'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = self._name; });
+          var t = document.getElementById('planner'); if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY);
+        }, 60);
+      });
+    }).catch(function () {});
+  }
+  componentDidUpdate(pp) { if (pp.treat !== this.props.treat) this.setState({ pick: null, combo: {}, days: null, sent: false }); }
+  bump(p) { this.setState(Object.assign({ run: this.state.run + 1 }, p)); }
+  renderVals() {
+    var s = this.state, self = this, L = this.props.lang === 'es' ? 'es' : 'en', en = L === 'en', u = OP_U[L];
+    var fixedId = this.props.treat && opById(this.props.treat) ? this.props.treat : '';
+    var base = fixedId ? opById(fixedId) : null;
+    var tr = base && base.v && s.pick && opById(s.pick) && opById(s.pick).v === base.v ? opById(s.pick) : (base || opById(s.pick) || opById('fue'));
+    var nm = function (t) { return t[L]; };
+    var fx = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var rng = function (lo, hi) { return fx(lo) + '–' + fx(hi); };
+    var far = s.orig === 'int' || s.orig === 'us';
+    var dd = function (n) { return en ? (n === 1 ? '1 day' : n + ' days') : (n === 1 ? '1 día' : n + ' días'); };
+    var nn = function (n) { return en ? (n === 1 ? '1 night' : n + ' nights') : (n === 1 ? '1 noche' : n + ' noches'); };
+    var combos = tr.c.map(opById).filter(Boolean);
+    var on = combos.filter(function (c) { return s.combo[c.id]; });
+    var onSurg = on.filter(function (c) { return c.kind === 'surg'; }), onMed = on.filter(function (c) { return c.kind !== 'surg'; });
+    var surg = tr.kind === 'surg', med = tr.kind === 'med';
+    if (med) { var mf = function (x) { return String(x).replace('Your surgeon', 'Your provider').replace('our surgeons', 'our providers').replace('Tu cirujano', 'Tu especialista').replace('nuestros cirujanos', 'nuestros especialistas'); }; u = Object.assign({}, u, { note: mf(u.note), comboNote: mf(u.comboNote) }); }
+    var minEff = surg && onSurg.length ? Math.max(tr.min, onSurg[0].min) + 1 : tr.min;
+    var lastT = surg && onSurg.length && onSurg[0].min > tr.min ? onSurg[0] : tr;
+    var visits = !med && (s.orig === 'bg' || (s.orig === 'rs' && s.rsMode === 'visits'));
+    var medVisit = med && !far;
+    var days = s.days || minEff;
+    var mainNames = [nm(tr)].concat(onSurg.map(nm)).join(' + ');
+    var medNames = onMed.map(nm).join(' + ');
+    var allNames = surg ? mainNames + (medNames ? ' + ' + medNames : '') : [nm(tr)].concat(onMed.map(nm)).join(' + ');
+    var lo = tr.lo, hi = tr.hi; on.forEach(function (c) { lo += c.lo; hi += c.hi; });
+    var arrive = far ? (med ? u.aMedI : u.aIntI) : s.orig === 'rs' ? u.aRs : '';
+    var list = [], warn = false;
+    if (visits) {
+      if (surg) {
+        list.push({ d: 1, t: u.s1 + (medNames ? u.vFirst + medNames : '') });
+        list.push({ d: 2, t: u.s2 + mainNames });
+        list.push({ d: 3, t: u.vCtrl });
+        list.push({ d: minEff, t: lastT.last[en ? 1 : 0] });
+      } else if (tr.min === 2) {
+        list.push({ d: 1, t: u.h12 + nm(tr) }); list.push({ d: 2, t: u.h2Last });
+      } else {
+        list.push({ d: 1, t: u.h1 }); list.push({ d: 2, t: u.s2 + nm(tr) }); list.push({ d: 3, t: u.hLast });
+      }
+    } else if (medVisit) {
+      list.push({ d: 1, t: u.m1 + allNames });
+    } else {
+      warn = days < minEff;
+      var plan = [];
+      if (med) {
+        plan.push(u.m1 + allNames + (days === 1 ? u.home : ''));
+        for (var j = 1; j < days - 1; j++) plan.push(u.mFree);
+        if (days > 1) plan.push(u.mLast);
+      } else if (surg) {
+        plan = [u.s1 + (medNames ? u.vFirst + medNames : ''), u.s2 + mainNames, u.s3];
+        while (plan.length < days - 1) plan.push(u.sMid);
+        plan.push(lastT.last[en ? 1 : 0] + u.home);
+      } else if (tr.min === 2) {
+        plan = [u.h12 + nm(tr)]; while (plan.length < days - 1) plan.push(u.hRest); plan.push(u.h2Last + u.home);
+      } else {
+        plan = [u.h1, u.s2 + nm(tr)]; while (plan.length < days - 1) plan.push(u.hRest); plan.push(u.hLast + u.home);
+      }
+      plan = plan.slice(0, days); plan[0] = arrive + plan[0];
+      plan.forEach(function (t, i) { list.push({ d: i + 1, t: t }); });
+    }
+    var extras = [], incl = !med, nights = days - 1, rate = s.comp ? 260 : 180, cost = 0, rows = [];
+    rows.push({ k: u.rTreat, v: rng(lo, hi) });
+    var stay;
+    if (visits || medVisit) {
+      if (surg && s.night) { cost = 180; rows.push({ k: u.rNight, v: '+' + fx(180) }); stay = u.stNight; } else stay = u.stNone;
+    } else if (nights > 0) {
+      var aptK = u.rApt + (s.comp ? 'Suite' : 'Studio') + ', ' + nn(nights);
+      if (incl) {
+        var inc = Math.min(nights, minEff - 1);
+        cost = (nights - inc) * rate + (s.comp ? inc * 80 : 0);
+      } else cost = nights * rate;
+      rows.push({ k: aptK, v: cost > 0 ? '+' + fx(cost) : u.inPrice });
+      if (incl) extras.push(u.pkgX.replace('{n}', nn(minEff - 1)));
+      stay = (s.comp ? 'Suite' : 'Studio') + ', ' + nn(nights);
+    } else stay = u.stNone;
+    if (!visits && !medVisit && s.orig !== 'bg') rows.push({ k: u.rTransfer, v: u.inPrice });
+    if (tr.syr || on.some(function (c) { return c.syr; })) extras.push(u.syrX);
+    if (tr.per3) extras.push(u.per3);
+    var docs = [OP_DOC[tr.doc]]; on.forEach(function (c) { if (docs.indexOf(OP_DOC[c.doc]) < 0) docs.push(OP_DOC[c.doc]); });
+    var cityList = s.orig === 'rs' ? OP_CITY.rs : s.orig === 'us' ? OP_CITY.us : OP_CITY.int.map(function (c) { return c[en ? 1 : 0]; });
+    var q = opNorm(s.cityQ), shown = q ? cityList.filter(function (c) { return opNorm(c).indexOf(q) > -1; }) : cityList;
+    var from = s.city.trim() || (s.orig === 'bg' ? u.oBg : s.orig === 'rs' ? u.oRs : s.orig === 'us' ? u.oUs : u.oInt);
+    var res = s.res, sign = res && res.koordinatorka ? String(res.koordinatorka) : '';
+    var signShow = ({ Sara: 'Sofia', Marina: 'Maria' })[sign] || sign;
+    var code = res && res.kod ? res.kod : 'OR-····';
+    var nVis = list.length;
+    var routeTxt = from + ' → ' + u.nb + ' · ' + (visits || medVisit ? (nVis === 1 ? u.visitsN1 : nVis + (en ? u.visitsN : (nVis > 4 ? u.visitsN5 : u.visitsN))) : dd(days) + u.inBg);
+    var origHint = s.orig === 'bg' ? u.hBg : s.orig === 'rs' ? (visits ? u.hRsVisits : u.hRsStay) : u.hInt;
+    if (s.orig === 'us' && !med) origHint = u.hUs;
+    if (med) origHint = far ? u.hMedInt : u.hMed;
+    var areaTreats = OP_T.filter(function (t) { return t.a === s.area; });
+    var chips = [];
+    for (var c = 1; c <= 14; c++) (function (c) { chips.push({ n: String(c), aria: dd(c), sel: days === c ? 'true' : 'false', cls: (days === c ? 'on' : '') + (c < minEff ? ' lo' : ''), pick: function () { self.bump({ days: c }); } }); })(c);
+    var seg = function (arr, cur, key) { return arr.map(function (o) { var a = cur === o.id; return { k: o.k, cls: a ? 'on' : '', sel: a ? 'true' : 'false', pick: function () { var p = {}; p[key] = o.id; if (key === 'orig') { p.city = ''; p.cityQ = ''; p.cityOpen = false; } self.bump(p); } }; }); };
+    var vari = base && base.v ? OP_T.filter(function (t) { return t.v === base.v; }) : [];
+    return {
+      u: u, lang: L, policy: !!s.policy, openPolicy: function () { self.setState({ policy: true }); }, closePolicy: function () { self.setState({ policy: false }); },
+      free: !fixedId, fixed: !!fixedId,
+      areaTabs: u.areas.map(function (k, i) { var a = s.area === i; return { k: k, cls: a ? 'on' : '', sel: a ? 'true' : 'false', pick: function () { self.bump({ area: i, pick: OP_T.filter(function (t) { return t.a === i; })[0].id, combo: {}, days: null }); } }; }),
+      treatCards: areaTreats.map(function (t) { var a = t.id === tr.id; return { k: nm(t), min: (en ? 'from ' : 'desde ') + dd(t.min), cls: a ? 'on' : '', sel: a ? 'true' : 'false', pick: function () { self.bump({ pick: t.id, combo: {}, days: null }); } }; }),
+      tName: vari.length ? (en ? 'Hair transplant' : 'Trasplante de cabello') : nm(tr), tSub: u.areas[tr.a] + ' · ' + u.min + ' ' + dd(tr.min),
+      hasVar: vari.length > 1, varBtns: vari.map(function (t) { var a = t.id === tr.id; return { k: t.id.toUpperCase() + ' · ' + rng(t.lo, t.hi), cls: a ? 'on' : '', sel: a ? 'true' : 'false', pick: function () { self.bump({ pick: t.id }); } }; }),
+      hasCombo: combos.length > 0, comboNote: u.comboNote,
+      combos: combos.map(function (k) { var a = !!s.combo[k.id]; var when = k.kind === 'surg' ? u.cSurg : (surg ? u.cFirst : u.cMed); return { name: nm(k), sub: when + ' · +' + rng(k.lo, k.hi), sel: a ? 'true' : 'false', cls: a ? 'op-cmb on' : 'op-cmb', toggle: function () { var o = Object.assign({}, s.combo); o[k.id] = !a; self.bump({ combo: o, days: null }); } }; }),
+      origBtns: seg([{ id: 'bg', k: u.oBg }, { id: 'rs', k: u.oRs }, { id: 'us', k: u.oUs }, { id: 'int', k: u.oInt }], s.orig, 'orig'),
+      showCity: s.orig !== 'bg', cityCls: s.cityOpen ? 'op-sel open' : 'op-sel', cityExp: s.cityOpen ? 'true' : 'false', city: s.city, cityP: s.orig === 'rs' ? u.pRs : s.orig === 'us' ? u.pUs : u.pInt, cityOpen: s.cityOpen,
+      cityList: shown.map(function (k) { var a = opNorm(k) === opNorm(s.city); return { k: k, cls: a ? 'on' : '', sel: a ? 'true' : 'false', pick: function () { self.setState({ city: k, cityQ: '', cityOpen: false }); } }; }),
+      cityNone: shown.length === 0,
+      cityFocus: function () { if (!s.cityOpen) self.setState({ cityOpen: true, cityQ: '' }); },
+      cityInput: function (e) { var v = e.target.value; self.setState({ city: v, cityQ: v, cityOpen: true }); },
+      cityToggle: function () { self.setState({ cityOpen: !s.cityOpen, cityQ: '' }); },
+      cityClose: function () { self.setState({ cityOpen: false }); },
+      showStay: s.orig === 'rs' && !med, stayBtns: seg([{ id: 'stay', k: u.sStay }, { id: 'visits', k: u.sVisits }], s.rsMode, 'rsMode'),
+      origHint: origHint,
+      step3: visits || medVisit ? u.f3v : u.f3, isStay: !visits && !medVisit, isVisits: visits || medVisit,
+      dayChips: chips, minHint: u.minHint.replace('{n}', dd(minEff)),
+      comp: s.comp, toggleComp: function () { self.bump({ comp: !s.comp }); },
+      visitsHint: u.visitsHint, showNight: visits && surg, night: s.night, toggleNight: function () { self.bump({ night: !s.night }); },
+      
+      notSent: !s.sent, sent: s.sent, sentText: u.sent.replace('{k}', signShow || (en ? 'Your coordinator' : 'Tu coordinadora')), hasRes: !!res, resLink: res && res.link ? res.link : (res && res.kod ? 'my-plan.html?kod=' + encodeURIComponent(res.kod) : '#'), resWa: res && 'https://wa.me/13055550111', waLbl: u.waTo.replace('{d}', signShow || (en ? 'us' : 'nosotros')), submit: function (e) { if (e && e.preventDefault) e.preventDefault(); },
+      onName: function (e) { self._name = e.target.value; }, onMail: function (e) { self._mail = e.target.value; },
+      sendNow: function () { var n = String(self._name || '').trim(), m = String(self._mail || '').trim(); if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) self.setState({ err: 'fields' }); else if (!s.consent) self.setState({ err: 'consent' }); else if (!s.sending) {
+        var hp = ''; try { ['op-hp', 'op-hp-m'].forEach(function (id) { var el = document.getElementById(id); if (el && el.value) hp = el.value; }); } catch (e) {}
+        var podaci = { akcija: 'plan', ime: n, mejl: m, saglasnost: true, website: hp, jezik: L, sajt: 'us', valuta: 'USD', vrsta: tr.kind, tretman_id: tr.id, tretmani: allNames,
+          poreklo: s.orig, grad: s.city, dani: visits || medVisit ? nVis : days, pratilac: s.comp, smestaj: stay, lekar: docs.join(', '), kontrole: med ? u.ctrlMed : (surg ? u.ctrlSurg : u.ctrlHair),
+          cena: rng(lo + cost, hi + cost), ruta: routeTxt, raspored: list.map(function (x) { return { lbl: u.day + x.d, t: x.t }; }), redovi: rows, dodaci: extras,
+          stanje: { area: s.area, pick: s.pick, orig: s.orig, travel: s.travel, rsMode: s.rsMode, days: s.days, comp: s.comp, night: s.night, combo: s.combo, cur: 'usd', city: s.city } };
+        self.setState({ sending: true, err: false });
+        fetch(ORION_API, { method: 'POST', body: JSON.stringify(podaci) }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.ok) self.setState({ sending: false, sent: true, err: false, res: d });
+          else { var g = d && d.greska; self.setState({ sending: false, err: g === 'previse' ? 'many' : (g === 'ime' || g === 'mejl') ? 'fields' : g === 'saglasnost' ? 'consent' : 'fail' }); }
+        }).catch(function () { self.setState({ sending: false, err: 'fail' }); });
+      } },
+      errText: s.err === 'fields' ? u.errF : s.err === 'many' ? u.errMany : s.err === 'fail' ? u.errFail : u.err, sending: !!s.sending, busy: s.sending ? 'true' : 'false', sendLbl: s.sending ? u.sending : u.sendNow,
+      again: function () { self.setState({ sent: false, ask: false, consent: false, res: null }); },
+      askBtn: !s.sent && !s.ask, askForm: !s.sent && s.ask, openSend: function () { self.setState({ ask: true }); }, consent: s.consent, toggleConsent: function () { self.setState({ consent: !s.consent, err: false }); }, showErr: s.err,
+      code: code, planName: allNames,
+      route: routeTxt,
+      hasSign: !!sign, signLine: sign ? u.sign + ' ' + signShow : u.signAny, signName: signShow, signImg: sign === 'Marina' ? 'img/koordinatorka-marina.webp' : 'img/koordinatorka-sara.webp', docName: docs.join(', '), stayLbl: stay, ctrlLbl: med ? u.ctrlMed : (surg ? u.ctrlSurg : u.ctrlHair),
+      listLb: visits || medVisit ? u.lVisits : u.lDays, anCls: s.run % 2 === 0 ? 'op-anA' : 'op-anB',
+      warn: warn, noWarn: !warn, warnText: u.need.replace('{n}', dd(minEff)), extendLbl: u.extend + dd(minEff), extend: function () { self.bump({ days: minEff }); },
+      days: list.map(function (x) { return { lbl: u.day + x.d, t: x.t }; }),
+      hasNote: visits && surg, planNote: u.nightNote,
+      price: rng(lo + cost, hi + cost), rows: rows, extras: extras, finTxt: u.fin.replace('{x}', fx(Math.ceil((lo + cost) / 24 / 5) * 5))
+    };
+  }
+}
+</script>
+</body>
+</html>

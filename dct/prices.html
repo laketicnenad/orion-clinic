@@ -1,0 +1,241 @@
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+p,li,blockquote,figcaption,dd,td{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+.pg{--bg:#F7F7F6;--bg2:#EEF0F2;--card:#FCFCFB;--ink:#16191C;--mut:#555B62;--ln:#D3D7DB;--ln2:#E3E6E9;--acc:#24406B;--accd:#1A3052;--accdd:#132440;--accl:#E4EAF2;--acc2:#C9D5E6;--dk:#16191C;--dk2:#1F2428;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--dacc:#9DB4D6;--bmut:#B9C5D8;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pg *{box-sizing:border-box}
+.pg :where(h1,h2,h3,h4,p,ul,ol,li,figure,table){margin:0;padding:0;list-style:none}
+.pg :where(a){color:inherit;text-decoration:none}
+.pg button{font:inherit;color:inherit;cursor:pointer}
+.pg-wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.pg-sec{padding:96px 0}
+.pg-alt{background:var(--bg2)}
+.pg-dark{background:var(--dk);color:var(--dtx)}
+.pg-head{display:flex;flex-direction:column;gap:12px}
+.pg-eb{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.pg-dark .pg-eb{color:var(--dacc)}
+.pg-h1{font-size:68px;line-height:1;letter-spacing:-.046em;font-weight:500;max-width:14ch}
+.pg-h2{font-size:44px;line-height:1.04;letter-spacing:-.036em;font-weight:500;max-width:18ch}
+.pg-sub{font-size:19px;line-height:1.5;color:var(--mut);max-width:48ch}
+.pg-dark .pg-sub{color:#C3C8CE}
+.pg-p{color:var(--mut);max-width:58ch}
+.pg-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;border:1px solid var(--acc);background:var(--acc);color:#FFFFFF !important;white-space:nowrap}
+.pg-btn:hover{background:var(--accd);border-color:var(--accd)}
+.pg-btnl{background:var(--dtx);border-color:var(--dtx);color:var(--ink) !important}
+.pg-btnl:hover{background:#FFFFFF;border-color:#FFFFFF}
+.pg-btng{background:rgba(233,235,237,.08);border-color:rgba(233,235,237,.32);color:var(--dtx) !important}
+.pg-btng:hover{background:rgba(233,235,237,.16)}
+.pg-ph{position:relative;background:linear-gradient(160deg,#D9DDE1,#C3C9CF);overflow:hidden;border-radius:20px}
+.pg-phd{background:linear-gradient(160deg,#454D55,#22272C 70%)}
+.pg-phl{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);background:rgba(252,252,251,.82);color:#3B4148;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.45;padding:6px 9px;border-radius:4px}
+.pg-phd .pg-phl{background:rgba(10,12,14,.5);color:#D3D7DB}
+.pg-mk{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.pg-mk i{position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor}
+.pg-mk i:nth-child(1){left:1px;top:9px}.pg-mk i:nth-child(2){left:5px;top:5px}.pg-mk i:nth-child(3){left:9px;top:1px}
+.pg-hero{padding-top:56px;padding-bottom:88px}
+.pg-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.pg-cur{display:inline-flex;padding:3px;border-radius:999px;background:rgba(233,235,237,.1)}
+.pg-cur button{border:0;background:none;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--dmut)}
+.pg-cur button.on{background:var(--dtx);color:var(--ink)}
+@media (max-width:900px){.pg-split{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:768px){.pg{font-size:16px}.pg-wrap{padding:0 16px}.pg-sec{padding:64px 0}.pg-h1{font-size:42px}.pg-h2{font-size:30px}.pg-sub{font-size:17px}.pg-hero{padding-top:28px;padding-bottom:56px}.pg-btns{flex-direction:column;align-items:stretch}.pg-btn{width:100%}}
+.pc-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.pc-area{background:var(--card);border:1px solid var(--ln2);border-radius:20px;overflow:hidden}
+.pc-area+.pc-area{margin-top:24px}
+.pc-ah{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 28px;border-bottom:1px solid var(--ln2)}
+.pc-ah h3{font-size:26px;font-weight:500;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pc-ah small{font-size:13px;font-weight:600;letter-spacing:0;padding:4px 10px;border-radius:999px;background:var(--accl);color:var(--accd)}
+.pc-ah a{font-size:15px;font-weight:500;color:var(--acc);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.pc-t{width:100%;border-collapse:collapse}
+.pc-t th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:14px 28px 10px}
+.pc-t td{padding:16px 28px;border-top:1px solid var(--ln2);font-size:16px;vertical-align:top}
+.pc-t td:first-child{font-weight:600}
+.pc-t td:first-child small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.pc-t th:last-child,.pc-t td:last-child{text-align:right;white-space:nowrap}
+.pc-t td:last-child b{font-size:17px;font-weight:700;color:var(--accd)}
+.pc-t td:last-child small{display:block;font-size:13px;color:var(--mut)}
+.pc-inc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.pc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.pc-card{background:var(--card);border:1px solid var(--ln2);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pc-card h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.pc-card li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.45;color:var(--mut);padding:6px 0;border-top:1px solid var(--ln2)}
+.pc-card li .pg-mk{color:var(--acc);margin-top:5px}
+.pc-stay{display:flex;flex-direction:column}
+.pc-sn{font-size:14px;color:var(--mut);margin-top:auto;padding-top:8px}
+.pc-stay div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--ln2)}
+.pc-stay div>span{font-size:15px;color:var(--mut)}
+.pc-stay b{font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+@media (max-width:900px){.pc-inc{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:1000px){.pc-cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.pc-t th:nth-child(2),.pc-t td:nth-child(2),.pc-t th:nth-child(3),.pc-t td:nth-child(3){display:none}.pc-t td,.pc-t th{padding-left:18px;padding-right:18px}.pc-ah{padding:18px}.pc-cards,.pc-stay{grid-template-columns:minmax(0,1fr)}}
+
+/* animacije */
+@keyframes PgRv{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes PgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.pg-ph>img{transition:transform 1.2s var(--ei)}.pg-ph:hover>img,a:hover>.pg-ph>img,a:hover .pg-ph>img,article:hover .pg-ph>img{transform:scale(1.035)}
+.pg-hero > *{animation:PgIn .9s var(--ei) both}.pg-hero > *:nth-child(2){animation-delay:.12s}.pg-hero > *:nth-child(3){animation-delay:.24s}
+}
+.pc-fin{font-size:15px;font-weight:500;color:var(--accd);padding:10px 14px;border-radius:999px;background:var(--accl)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="pg">
+<dc-import name="US-Header" lang="{{lang}}" on-lang="{{onLang}}" active="cenovnik" hint-size="100%,124px"></dc-import>
+<div class="pg-dark"><section class="pg-wrap pg-hero"><div class="pg-head"><p class="pg-eb">{{u.eb}}</p><h1 class="pg-h1">{{u.h1}}</h1><p class="pg-sub" style="margin-top: 8px">{{u.sub}}</p></div>
+<div class="pg-btns"><a href="index.html" class="pg-btn pg-btnl">{{u.cta}}</a><a href="contact.html" class="pg-btn pg-btng">{{u.video}}</a></div></section></div>
+<main>
+<section class="pg-sec"><div class="pg-wrap">
+<div class="pc-tools"><div class="pg-head"><p class="pg-eb">{{u.listEb}}</p><h2 class="pg-h2">{{u.listH}}</h2></div><p class="pc-fin">{{u.fin}}</p></div>
+<div style="margin-top: 40px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="3"><div class="pc-area">
+<div class="pc-ah"><h3>{{a.title}}<small>{{a.days}}</small></h3><a href="{{a.href}}">{{u.more}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+<table class="pc-t"><thead><tr><th>{{u.cT}}</th><th>{{u.cD}}</th><th>{{u.cB}}</th><th>{{u.cP}}</th></tr></thead><tbody>
+<sc-for list="{{a.rows}}" as="r" hint-placeholder-count="5"><tr><td>{{r.n}}<small>{{r.note}}</small></td><td>{{r.t}}</td><td>{{r.m}}</td><td><b>{{r.p}}</b><small>{{r.unit}}</small></td></tr></sc-for>
+</tbody></table></div></sc-for>
+</div>
+<p class="pg-p" style="margin-top: 24px; font-size: 15px">{{u.foot}}</p>
+</div></section>
+<section class="pg-sec pg-alt"><div class="pg-wrap">
+<div class="pg-head"><p class="pg-eb">{{u.incEb}}</p><h2 class="pg-h2">{{u.incH}}</h2><p class="pg-sub">{{u.incSub}}</p></div>
+<div class="pc-cards">
+<sc-for list="{{u.cards}}" as="c" hint-placeholder-count="2"><div class="pc-card"><h3>{{c.h}}</h3><ul><sc-for list="{{c.l}}" as="i" hint-placeholder-count="4"><li><span class="pg-mk"><i></i><i></i><i></i></span><span>{{i}}</span></li></sc-for></ul></div></sc-for>
+<div class="pc-card"><h3>{{u.stayH}}</h3><div class="pc-stay"><sc-for list="{{stay}}" as="x" hint-placeholder-count="3"><div><span>{{x.k}}</span><b>{{x.v}}</b></div></sc-for></div><p class="pc-sn">{{u.stayN}}</p></div>
+</div>
+</div></section>
+</main>
+<dc-import name="US-Footer" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+var PC_T = [
+  { a: 0, en: 'Botox (wrinkle relaxer)', es: 'Botox (relajante de arrugas)', lo: 350, hi: 650, t: '20 min', m: 1, nEn: 'Forehead, frown lines or crow’s feet', nEs: 'Frente, entrecejo o patas de gallo' },
+  { a: 0, en: 'Dermal fillers', es: 'Rellenos dérmicos', lo: 650, hi: 900, syr: true, t: '30–45 min', m: 1 },
+  { a: 0, en: 'HIFU skin tightening', es: 'HIFU para tensar la piel', lo: 1500, hi: 3000, t: '60–90 min', m: 1 },
+  { a: 0, en: 'Skin boosters', es: 'Skin boosters', lo: 450, hi: 700, t: '30 min', m: 1 },
+  { a: 0, en: 'Fractional laser', es: 'Láser fraccionado', lo: 800, hi: 1500, t: '45 min', m: 1 },
+  { a: 0, en: 'PRP facial', es: 'PRP facial', lo: 600, hi: 900, t: '45 min', m: 1 },
+  { a: 1, en: 'Eyelid surgery', es: 'Cirugía de párpados', lo: 6500, hi: 9000, t: '1–2 hrs', m: 7 },
+  { a: 1, en: 'Rhinoplasty', es: 'Rinoplastia', lo: 9500, hi: 13000, t: '2–3 hrs', m: 8 },
+  { a: 1, en: 'Breast augmentation', es: 'Aumento de senos', lo: 8500, hi: 12000, t: '1.5–2 hrs', m: 7 },
+  { a: 1, en: 'Liposuction', es: 'Liposucción', lo: 7000, hi: 11000, t: '1–3 hrs', m: 7, nEn: '1–2 areas', nEs: '1–2 zonas' },
+  { a: 1, en: 'Tummy tuck', es: 'Abdominoplastia', lo: 11000, hi: 15000, t: '2–3 hrs', m: 9 },
+  { a: 1, en: 'Facelift', es: 'Lifting facial', lo: 15000, hi: 22000, t: '3–4 hrs', m: 9 },
+  { a: 1, en: 'Ear surgery', es: 'Cirugía de orejas', lo: 6500, hi: 8500, t: '1–2 hrs', m: 7 },
+  { a: 2, en: 'FUE hair transplant', es: 'Trasplante de cabello FUE', lo: 6000, hi: 12000, t: '6–8 hrs', m: 2 },
+  { a: 2, en: 'DHI hair transplant', es: 'Trasplante de cabello DHI', lo: 8000, hi: 14000, t: '6–8 hrs', m: 2 },
+  { a: 2, en: 'Beard and brows', es: 'Barba y cejas', lo: 6000, hi: 9000, t: '4–6 hrs', m: 2 },
+  { a: 2, en: 'PRP for hair', es: 'PRP para el cabello', lo: 1500, hi: 2400, t: '45 min', m: 1, per3: true }
+];
+var PC_U = {
+  en: { eb: 'Prices', h1: 'All our prices in one place.', sub: 'Estimated ranges. Your provider confirms your treatment, length of stay and final price after your consultation.', cta: 'Plan your visit', video: 'Free virtual consultation',
+    listEb: 'Treatments', listH: '17 treatments in 3 specialties.', more: 'See treatments', cT: 'Treatment', cD: 'Time', cB: 'In Miami', cP: 'Estimated price', fin: 'Flexible monthly payments available.',
+    areas: [['Aesthetic Medicine', 'from 1 day', 'aesthetic-medicine.html'], ['Plastic Surgery', 'from 7 days', 'plastic-surgery.html'], ['Hair Restoration', 'from 2 days', 'hair-restoration.html']],
+    foot: 'All prices in US dollars. Ask your coordinator about patient financing.',
+    perSyr: 'per syringe', per3: 'for 3 sessions', day: 'day', days: 'days', min: 'at least ',
+    incEb: 'What’s included', incH: 'Pickup and your suite are part of the price.', incSub: 'The planner adds your treatment, recovery suite and rides into one estimate, based on how many days you stay.', stayH: 'Recovery suites', stayN: 'For surgery and hair, the minimum nights are already in the procedure price.',
+    cards: [{ h: 'Surgery and hair', l: ['Procedure and anesthesia', 'Pre-op visit and follow-ups at the clinic', 'Virtual follow-ups once you’re home', 'Airport pickup and drop-off', 'Private car to every appointment', 'Recovery suite for the minimum nights'] }, { h: 'Aesthetic medicine', l: ['Visit and consultation with your provider', 'Your treatment', 'Video follow-up if you need it', 'Airport pickup and drop-off', 'A suite is added per night if you stay longer'] }],
+    stay: [['Studio suite, per night', 180], ['Suite, per night', 260], ['Suite instead of Studio, per night', 80, true]] },
+  es: { eb: 'Precios', h1: 'Todos nuestros precios en un solo lugar.', sub: 'Rangos estimados. Tu especialista confirma el tratamiento, los días de estadía y el precio final después de tu consulta.', cta: 'Planea tu visita', video: 'Consulta virtual gratis',
+    listEb: 'Tratamientos', listH: '17 tratamientos en 3 especialidades.', more: 'Ver tratamientos', cT: 'Tratamiento', cD: 'Tiempo', cB: 'En Miami', cP: 'Precio estimado', fin: 'Pagos mensuales flexibles disponibles.',
+    areas: [['Medicina Estética', 'desde 1 día', 'aesthetic-medicine.html'], ['Cirugía Plástica', 'desde 7 días', 'plastic-surgery.html'], ['Restauración Capilar', 'desde 2 días', 'hair-restoration.html']],
+    foot: 'Todos los precios en dólares. Pregunta a tu coordinadora por el financiamiento.',
+    perSyr: 'por jeringa', per3: 'por 3 sesiones', day: 'día', days: 'días', min: 'mínimo ',
+    incEb: 'Qué incluye', incH: 'La recogida y tu suite son parte del precio.', incSub: 'El planificador suma tu tratamiento, la suite de recuperación y los traslados en un solo estimado, según los días que te quedes.', stayH: 'Suites de recuperación', stayN: 'En cirugía y cabello, las noches mínimas ya están en el precio.',
+    cards: [{ h: 'Cirugía y cabello', l: ['Procedimiento y anestesia', 'Visita previa y controles en la clínica', 'Controles virtuales desde casa', 'Recogida y regreso al aeropuerto', 'Auto privado a cada cita', 'Suite de recuperación por las noches mínimas'] }, { h: 'Medicina estética', l: ['Visita y consulta con tu especialista', 'Tu tratamiento', 'Control por video si lo necesitas', 'Recogida y regreso al aeropuerto', 'La suite se suma por noche si te quedas más'] }],
+    stay: [['Studio suite, por noche', 180], ['Suite, por noche', 260], ['Suite en vez de Studio, por noche', 80, true]] }
+};
+var ORL = { get: function () { try { return window.localStorage.getItem('orion-us-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } }, set: function (l) { try { window.localStorage.setItem('orion-us-lang', l); } catch (e) {} }, watch: function (cb) { try { var h = function (e) { if (e.key === 'orion-us-lang') cb(e.newValue === 'es' ? 'es' : 'en'); }; window.addEventListener('storage', h); return function () { window.removeEventListener('storage', h); }; } catch (e) { return function () {}; } } };
+var ORA0 = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || !('IntersectionObserver' in w) || !w.Element || !w.Element.prototype.animate) return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var done = new WeakSet(), on = new WeakSet(), tm = [];
+  var io = new IntersectionObserver(function (es) {
+    var k = 0;
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target);
+      e.target.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(k++, 4) * 110, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' }); });
+  }, { rootMargin: '0px 0px 6% 0px' });
+  var scan = function () {
+    var vh = w.innerHeight;
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (done.has(el)) return; done.add(el);
+      for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      on.add(el); io.observe(el);
+    });
+  };
+  tm.push(setTimeout(scan, 80), setTimeout(scan, 900), setTimeout(scan, 2500));
+  return function () { tm.forEach(clearTimeout); io.disconnect(); };
+};
+var ORG_LOAD = function () {
+  var w = window;
+  if (w.__orG) return w.__orG;
+  var add = function (src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.async = false; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); };
+  var to = new Promise(function (res) { setTimeout(function () { res(false); }, 5000); });
+  var ld = (w.gsap && w.ScrollTrigger ? Promise.resolve() : add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(function () { return add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'); }))
+    .then(function () { return w.Lenis ? null : add('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').catch(function () {}); })
+    .then(function () { return !!(w.gsap && w.ScrollTrigger); }, function () { return false; });
+  w.__orG = Promise.race([ld, to]);
+  return w.__orG;
+};
+var ORG_LENIS = function () {
+  var w = window, g = w.gsap, ST = w.ScrollTrigger;
+  if (w.__orLenis || !w.Lenis) return;
+  var de = document.documentElement;
+  if (de.scrollHeight < w.innerHeight * 1.3) return;
+  try {
+    if (!document.getElementById('or-lenis-css')) { var st = document.createElement('style'); st.id = 'or-lenis-css'; st.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}'; document.head.appendChild(st); }
+    var l = new w.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    w.__orLenis = l; l.on('scroll', ST.update);
+    g.ticker.add(function (t) { l.raf(t * 1000); }); g.ticker.lagSmoothing(0);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var id = a.getAttribute('href').slice(1); var el = id && document.getElementById(id); if (!el) return; e.preventDefault(); l.scrollTo(el, { offset: 0 }); });
+  } catch (e) {}
+};
+var ORA = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || typeof document === 'undefined') return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var dead = false, stop = null;
+  ORG_LOAD().then(function (ok) {
+    if (dead) return;
+    if (!ok) { stop = ORA0(sel); return; }
+    var g = w.gsap, ST = w.ScrollTrigger; g.registerPlugin(ST);
+    var done = new WeakSet(), on = new WeakSet(), trs = [], tm = [];
+    var scan = function () {
+      if (dead) return;
+      var vh = w.innerHeight, batch = [];
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (done.has(el)) return; done.add(el);
+        for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+        if (el.getBoundingClientRect().top < vh * 0.92) return;
+        on.add(el); batch.push(el);
+      });
+      if (!batch.length) return;
+      trs = trs.concat(ST.batch(batch, { start: 'top 106%', once: true, batchMax: 5, onEnter: function (els) { g.from(els, { opacity: 0, y: 36, duration: 0.9, ease: 'expo.out', stagger: 0.11, overwrite: 'auto', clearProps: 'opacity,transform' }); } }));
+      ST.refresh();
+    };
+    tm.push(setTimeout(scan, 80), setTimeout(function () { ORG_LENIS(); scan(); }, 900), setTimeout(scan, 2500));
+    stop = function () { tm.forEach(clearTimeout); trs.forEach(function (t) { t.kill(); }); };
+  });
+  return function () { dead = true; if (stop) stop(); };
+};
+var ORA_SEL = '.oc-sec .oc-wrap:not(.oc-g) > :not(.oc-content), .oc-sec .oc-content > *, .oc-sec .oc-g > *, .oo-sec .oo-wrap > :not(.oo-cards), .oo-cards > *, .ot-sec .ot-wrap:not(.ot-g) > :not(.ot-content), .ot-sec .ot-g > :not(.ot-sticky), .ot-content > *, .ot-strip > *, .pg-sec .pg-wrap > :not(.pa-vals):not(.pc-cards), .pa-vals > *, .pc-cards > *, .pc-area, .mp-sec .mp-wrap > *';
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: ORL.get(), cur: 'eur' }; }
+  componentDidMount() { var self = this; this._ora = ORA(ORA_SEL); this._unl = ORL.watch(function (l) { if (l !== self.state.lang) self.setState({ lang: l }); }); }
+  componentWillUnmount() { if (this._ora) this._ora(); if (this._unl) this._unl(); }
+  renderVals() {
+    var s = this.state, self = this, L = s.lang === 'es' ? 'es' : 'en', en = L === 'en', u = PC_U[L];
+    var fx = function (n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var rng = function (lo, hi) { return fx(lo) + '–' + fx(hi); };
+    return {
+      u: u, lang: L, onLang: function (l) { ORL.set(l); self.setState({ lang: l }); },
+            areas: u.areas.map(function (a, i) { return { title: a[0], days: a[1], href: a[2], rows: PC_T.filter(function (t) { return t.a === i; }).map(function (t) { return { n: t[L], note: en ? (t.nEn || '') : (t.nEs || ''), t: t.t, m: (t.m > 1 ? u.min : '') + t.m + ' ' + (t.m === 1 ? u.day : u.days), p: rng(t.lo, t.hi), unit: t.syr ? u.perSyr : t.per3 ? u.per3 : '' }; }) }; }),
+      stay: u.stay.map(function (x) { return { k: x[0], v: (x[2] ? '+' : '') + fx(x[1]) }; })
+    };
+  }
+}
+</script>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion Clinic Miami · Privacy Policy</title>
+<script src="config.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pv{--ink:#16191C;--mut:#555B62;--ln2:#E3E6E9;--bg:#F7F7F6;--card:#FCFCFB;--acc:#24406B;--accl:#E4EAF2;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;letter-spacing:-.008em;color:var(--ink);-webkit-font-smoothing:antialiased}
+.pv *{box-sizing:border-box}
+.pv :where(h2,h3,p,ul,li){margin:0;padding:0}
+.pv p,.pv li{text-wrap:pretty}.pv h2,.pv h3{text-wrap:balance}
+.pv-ov{position:fixed;inset:0;background:rgba(16,19,22,.62);z-index:90;animation:pvFade .2s var(--ei) both}
+.pv-box{position:fixed;left:0;right:0;top:5vh;margin:0 auto;width:min(760px,calc(100% - 32px));max-height:90vh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;z-index:91;overflow:hidden;animation:pvUp .3s var(--ei) both}
+.pv-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 30px 18px;border-bottom:1px solid var(--ln2);background:var(--card)}
+.pv-h p{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.pv-h h2{font-size:30px;font-weight:500;letter-spacing:-.035em;line-height:1.1;margin-top:6px}
+.pv-x{width:44px;height:44px;border-radius:50%;border:1px solid #D3D7DB;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;color:var(--ink)}
+.pv-x:hover{border-color:var(--ink)}
+.pv-b{padding:24px 30px 32px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+.pv-demo{font-size:14px;padding:12px 14px;border-radius:10px;background:var(--accl);color:#132440}
+.pv-s{display:flex;flex-direction:column;gap:6px}
+.pv-s h3{font-size:18px;font-weight:600;letter-spacing:-.015em}
+.pv-s p{color:var(--mut)}
+.pv-s ul{display:flex;flex-direction:column;gap:4px;color:var(--mut);padding-left:18px}
+.pv-s li{list-style:disc}
+@keyframes pvFade{from{opacity:0}to{opacity:1}}
+@keyframes pvUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pv *{animation:none !important}}
+@media (max-width:640px){.pv-box{top:0;width:100%;max-height:100vh;height:100vh;border-radius:0}.pv-h,.pv-b{padding-left:20px;padding-right:20px}.pv-h h2{font-size:24px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="pv">
+<div class="pv-ov" onClick="{{close}}"></div>
+<div class="pv-box" role="dialog" aria-modal="true" aria-label="{{t.title}}">
+<div class="pv-h"><div><p>Orion Clinic</p><h2>{{t.title}}</h2></div><button type="button" class="pv-x" aria-label="{{t.close}}" onClick="{{close}}"><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+<div class="pv-b">
+<p class="pv-demo">{{t.demo}}</p>
+<sc-for list="{{t.sec}}" as="x" hint-placeholder-count="6"><div class="pv-s"><h3>{{x.h}}</h3><p>{{x.p}}</p><sc-if value="{{x.hasL}}" hint-placeholder-val="{{ false }}"><ul><sc-for list="{{x.l}}" as="li" hint-placeholder-count="3"><li>{{li}}</li></sc-for></ul></sc-if></div></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en"},"doc":{"editor":"enum","options":["privacy","terms","npp","a11y"],"default":"privacy"},"onClose":{"editor":null},"$preview":{"width":900,"height":800}}'>
+var PV_T = {
+  en: {
+    privacy: { title: 'Privacy Policy', close: 'Close', demo: 'This is demo text for a fictional clinic. On a real site, a lawyer reviews it.',
+      sec: [
+        { h: 'Who we are', p: 'Orion Clinic, 1450 Brickell Ave, Suite 900, Miami, FL 33131. Questions about your data? Email orion@example.com.' },
+        { h: 'What we collect', p: 'Only what you type into a form or the planner:', l: ['your name, email and phone number', 'your state or country and city', 'the treatment you picked, how many days, and your message'] },
+        { h: 'What we never ask for here', p: 'Please don’t send health details, test results or photos through the site. Your provider will ask at your consultation, through a secure channel.' },
+        { h: 'How we use it', p: 'To send your visit plan, answer your questions and book your appointment. We only send promotional texts or emails if you say yes.' },
+        { h: 'Texts (SMS)', p: 'If you agree to texts, we send appointment reminders and, if you want, offers. Msg & data rates may apply. Reply STOP to opt out at any time.' },
+        { h: 'How long we keep it', p: 'If you don’t book, we delete your plan or message after 12 months.' },
+        { h: 'Who sees it', p: 'We never sell your data. Only our coordinators and the services we use for email, texts and hosting can see it.' },
+        { h: 'Your choices', p: 'You can ask us to show, fix or delete your data at any time. Just email us.' },
+        { h: 'Cookies', p: 'We only use the cookies the site needs to work, like remembering your language. No ad cookies.' }
+      ] },
+    terms: { title: 'Terms', close: 'Close', demo: 'This is demo text for a fictional clinic. On a real site, a lawyer reviews it.',
+      sec: [
+        { h: 'Prices are estimates', p: 'Prices on this site are estimated ranges. Your provider confirms your treatment, length of stay and final price after your consultation.' },
+        { h: 'Not medical advice', p: 'The information here is general. It does not replace a visit with a licensed provider.' },
+        { h: 'Bookings', p: 'A visit is booked only after your coordinator confirms it in writing. Deposits and cancellations follow the terms in your confirmation.' },
+        { h: 'Results', p: 'Individual results may vary. Photos and reviews show real experiences of other patients, not a promise.' },
+        { h: 'Demo site', p: 'This is a demo site for a fictional clinic. Bookings and payments are not processed.' }
+      ] },
+    npp: { title: 'Notice of Privacy Practices', close: 'Close', demo: 'This is a short demo version. A real clinic gives you the full HIPAA notice at your first visit.',
+      sec: [
+        { h: 'Your health information', p: 'We protect your health information under HIPAA. We use it to treat you, get paid for care, and run our clinic.' },
+        { h: 'Your rights', p: 'You can:', l: ['get a copy of your medical record', 'ask us to correct it', 'ask us to limit what we share', 'get a list of who we shared it with', 'file a complaint if you think your rights were not respected'] },
+        { h: 'When we need your OK', p: 'We need your written permission for marketing and for most sharing that is not about your treatment, payment or our operations.' },
+        { h: 'Questions', p: 'Contact our privacy officer at orion@example.com.' }
+      ] },
+    a11y: { title: 'Accessibility', close: 'Close', demo: 'Demo text for a fictional clinic.',
+      sec: [
+        { h: 'Our goal', p: 'We want everyone to be able to use this site. We aim to meet WCAG 2.1 AA.' },
+        { h: 'What we do', p: 'Every image has a text description, you can use the whole site with a keyboard, and our colors have strong contrast.' },
+        { h: 'Need help?', p: 'If something is hard to use, call or text us at (305) 555-0111 or email orion@example.com. We’ll help you book by phone.' }
+      ] }
+  },
+  es: {
+    privacy: { title: 'Política de privacidad', close: 'Cerrar', demo: 'Este es un texto demo para una clínica ficticia. En un sitio real, lo revisa un abogado.',
+      sec: [
+        { h: 'Quiénes somos', p: 'Orion Clinic, 1450 Brickell Ave, Suite 900, Miami, FL 33131. ¿Preguntas sobre tus datos? Escribe a orion@example.com.' },
+        { h: 'Qué datos recogemos', p: 'Solo lo que escribes en un formulario o en el planificador:', l: ['tu nombre, email y teléfono', 'tu estado o país y ciudad', 'el tratamiento, cuántos días y tu mensaje'] },
+        { h: 'Lo que nunca pedimos aquí', p: 'Por favor no envíes datos de salud, resultados ni fotos por el sitio. Tu especialista te los pedirá en la consulta, por un canal seguro.' },
+        { h: 'Cómo los usamos', p: 'Para enviarte tu plan de visita, responder tus preguntas y reservar tu cita. Solo enviamos promociones si nos dices que sí.' },
+        { h: 'Mensajes de texto (SMS)', p: 'Si aceptas, te enviamos recordatorios de citas y, si quieres, ofertas. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para dejar de recibirlos.' },
+        { h: 'Cuánto tiempo los guardamos', p: 'Si no reservas, borramos tu plan o mensaje después de 12 meses.' },
+        { h: 'Quién los ve', p: 'Nunca vendemos tus datos. Solo nuestras coordinadoras y los servicios de email, mensajes y hosting pueden verlos.' },
+        { h: 'Tus opciones', p: 'Puedes pedirnos ver, corregir o borrar tus datos en cualquier momento. Solo escríbenos.' },
+        { h: 'Cookies', p: 'Solo usamos las cookies que el sitio necesita para funcionar, como recordar tu idioma. Sin cookies de anuncios.' }
+      ] },
+    terms: { title: 'Términos', close: 'Cerrar', demo: 'Este es un texto demo para una clínica ficticia. En un sitio real, lo revisa un abogado.',
+      sec: [
+        { h: 'Los precios son estimados', p: 'Los precios del sitio son rangos estimados. Tu especialista confirma el tratamiento, los días de estadía y el precio final después de tu consulta.' },
+        { h: 'No es consejo médico', p: 'La información aquí es general. No reemplaza una visita con un profesional de salud con licencia.' },
+        { h: 'Reservas', p: 'Una visita queda reservada solo cuando tu coordinadora la confirma por escrito.' },
+        { h: 'Resultados', p: 'Los resultados individuales pueden variar. Las fotos y reseñas muestran experiencias reales de otros pacientes, no una promesa.' },
+        { h: 'Sitio demo', p: 'Este es un sitio demo de una clínica ficticia. No se procesan reservas ni pagos.' }
+      ] },
+    npp: { title: 'Aviso de prácticas de privacidad', close: 'Cerrar', demo: 'Esta es una versión demo corta. Una clínica real te entrega el aviso HIPAA completo en tu primera visita.',
+      sec: [
+        { h: 'Tu información de salud', p: 'Protegemos tu información de salud según HIPAA. La usamos para tratarte, cobrar la atención y operar la clínica.' },
+        { h: 'Tus derechos', p: 'Puedes:', l: ['pedir una copia de tu expediente', 'pedirnos que lo corrijamos', 'pedirnos limitar lo que compartimos', 'pedir una lista de con quién lo compartimos', 'presentar una queja si crees que no respetamos tus derechos'] },
+        { h: 'Cuándo necesitamos tu permiso', p: 'Necesitamos tu permiso por escrito para marketing y para casi todo lo que no sea tu tratamiento, el pago o la operación de la clínica.' },
+        { h: 'Preguntas', p: 'Escribe a nuestra oficial de privacidad: orion@example.com.' }
+      ] },
+    a11y: { title: 'Accesibilidad', close: 'Cerrar', demo: 'Texto demo para una clínica ficticia.',
+      sec: [
+        { h: 'Nuestro objetivo', p: 'Queremos que todos puedan usar este sitio. Buscamos cumplir WCAG 2.1 AA.' },
+        { h: 'Qué hacemos', p: 'Cada imagen tiene descripción, puedes usar todo el sitio con el teclado y los colores tienen buen contraste.' },
+        { h: '¿Necesitas ayuda?', p: 'Si algo es difícil de usar, llámanos o escríbenos al (305) 555-0111 o a orion@example.com. Te ayudamos a reservar por teléfono.' }
+      ] }
+  }
+};
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, L = this.props.lang === 'es' ? 'es' : 'en', d = PV_T[L][this.props.doc] ? this.props.doc : 'privacy', t = PV_T[L][d];
+    return { t: { title: t.title, close: t.close, demo: t.demo, sec: t.sec.map(function (x) { return { h: x.h, p: x.p, l: x.l || [], hasL: !!x.l }; }) }, close: function () { if (typeof self.props.onClose === 'function') self.props.onClose(); } };
+  }
+}
+</script>
+</body>
+</html>

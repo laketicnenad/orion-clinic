@@ -1,0 +1,198 @@
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+p,li,blockquote,figcaption,dd,td{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+.pg{--bg:#F7F7F6;--bg2:#EEF0F2;--card:#FCFCFB;--ink:#16191C;--mut:#555B62;--ln:#D3D7DB;--ln2:#E3E6E9;--acc:#24406B;--accd:#1A3052;--accdd:#132440;--accl:#E4EAF2;--acc2:#C9D5E6;--dk:#16191C;--dk2:#1F2428;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--dacc:#9DB4D6;--bmut:#B9C5D8;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pg *{box-sizing:border-box}
+.pg :where(h1,h2,h3,h4,p,ul,ol,li,figure,table){margin:0;padding:0;list-style:none}
+.pg :where(a){color:inherit;text-decoration:none}
+.pg button{font:inherit;color:inherit;cursor:pointer}
+.pg-wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.pg-sec{padding:96px 0}
+.pg-alt{background:var(--bg2)}
+.pg-dark{background:var(--dk);color:var(--dtx)}
+.pg-head{display:flex;flex-direction:column;gap:12px}
+.pg-eb{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.pg-dark .pg-eb{color:var(--dacc)}
+.pg-h1{font-size:68px;line-height:1;letter-spacing:-.046em;font-weight:500;max-width:14ch}
+.pg-h2{font-size:44px;line-height:1.04;letter-spacing:-.036em;font-weight:500;max-width:18ch}
+.pg-sub{font-size:19px;line-height:1.5;color:var(--mut);max-width:48ch}
+.pg-dark .pg-sub{color:#C3C8CE}
+.pg-p{color:var(--mut);max-width:58ch}
+.pg-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;border:1px solid var(--acc);background:var(--acc);color:#FFFFFF !important;white-space:nowrap}
+.pg-btn:hover{background:var(--accd);border-color:var(--accd)}
+.pg-btnl{background:var(--dtx);border-color:var(--dtx);color:var(--ink) !important}
+.pg-btnl:hover{background:#FFFFFF;border-color:#FFFFFF}
+.pg-btng{background:rgba(233,235,237,.08);border-color:rgba(233,235,237,.32);color:var(--dtx) !important}
+.pg-btng:hover{background:rgba(233,235,237,.16)}
+.pg-ph{position:relative;background:linear-gradient(160deg,#D9DDE1,#C3C9CF);overflow:hidden;border-radius:20px}
+.pg-phd{background:linear-gradient(160deg,#454D55,#22272C 70%)}
+.pg-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pg-phl{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);background:rgba(252,252,251,.82);color:#3B4148;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.45;padding:6px 9px;border-radius:4px}
+.pg-phd .pg-phl{background:rgba(10,12,14,.5);color:#D3D7DB}
+.pg-mk{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.pg-mk i{position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor}
+.pg-mk i:nth-child(1){left:1px;top:9px}.pg-mk i:nth-child(2){left:5px;top:5px}.pg-mk i:nth-child(3){left:9px;top:1px}
+.pg-hero{padding-top:56px;padding-bottom:88px}
+.pg-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.pg-cur{display:inline-flex;padding:3px;border-radius:999px;background:rgba(233,235,237,.1)}
+.pg-cur button{border:0;background:none;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--dmut)}
+.pg-cur button.on{background:var(--dtx);color:var(--ink)}
+@media (max-width:900px){.pg-split{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:768px){.pg{font-size:16px}.pg-wrap{padding:0 16px}.pg-sec{padding:64px 0}.pg-h1{font-size:42px}.pg-h2{font-size:30px}.pg-sub{font-size:17px}.pg-hero{padding-top:28px;padding-bottom:56px}.pg-btns{flex-direction:column;align-items:stretch}.pg-btn{width:100%}}
+.pa-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.pa-hero .pg-ph{aspect-ratio:5/4}
+.pa-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:stretch}
+.pa-story .pg-ph{min-height:420px}
+.pa-txt{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.pa-txt p{color:var(--mut);font-size:17.5px;max-width:52ch}
+.pa-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln2);border:1px solid var(--ln2);border-radius:18px;overflow:hidden;margin-top:12px}
+.pa-nums div{background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.pa-nums b{font-size:30px;font-weight:600;letter-spacing:-.035em;color:var(--accd);line-height:1.1}
+.pa-nums div>span{font-size:14px;color:var(--mut)}
+.pa-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.pa-val{background:var(--card);border:1px solid var(--ln2);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.pa-n{font-size:14px;font-weight:600;color:var(--acc);padding:4px 10px;border-radius:999px;background:var(--accl);align-self:flex-start}
+.pa-val .pg-ph{aspect-ratio:16/10;border-radius:12px}
+.pa-val h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.pa-val p{font-size:16px;color:var(--mut)}
+@media (max-width:900px){.pa-hero,.pa-story{grid-template-columns:minmax(0,1fr);gap:32px}.pa-story .pg-ph{min-height:260px}.pa-vals{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.pa-nums{grid-template-columns:minmax(0,1fr)}}
+
+/* animacije */
+@keyframes PgRv{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes PgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.pg-ph>img{transition:transform 1.2s var(--ei)}.pg-ph:hover>img,a:hover>.pg-ph>img,a:hover .pg-ph>img,article:hover .pg-ph>img{transform:scale(1.035)}
+.pg-hero > *{animation:PgIn .9s var(--ei) both}.pg-hero > *:nth-child(2){animation-delay:.12s}.pg-hero > *:nth-child(3){animation-delay:.24s}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="pg">
+<dc-import name="US-Header" lang="{{lang}}" on-lang="{{onLang}}" active="onama" hint-size="100%,124px"></dc-import>
+<div class="pg-dark"><section class="pg-wrap pg-hero pa-hero">
+<div><div class="pg-head"><p class="pg-eb">{{u.eb}}</p><h1 class="pg-h1">{{u.h1}}</h1><p class="pg-sub" style="margin-top: 8px">{{u.sub}}</p></div>
+<div class="pg-btns"><a href="index.html" class="pg-btn pg-btnl">{{u.cta}}</a><a href="contact.html" class="pg-btn pg-btng">{{u.video}}</a></div></div>
+<div class="pg-ph pg-phd"><img src="img/on-tim.webp" alt="{{u.alt1}}" width="1152" height="928" loading="eager" style="object-position: 50% 30%"></div>
+</section></div>
+<main>
+<section class="pg-sec pg-alt"><div class="pg-wrap pa-story">
+<div class="pa-txt"><div class="pg-head"><p class="pg-eb">{{u.stEb}}</p><h2 class="pg-h2">{{u.stH}}</h2></div><sc-for list="{{u.st}}" as="p" hint-placeholder-count="3"><p>{{p}}</p></sc-for>
+<div class="pa-nums"><sc-for list="{{u.nums}}" as="n" hint-placeholder-count="3"><div><b>{{n.v}}</b><span>{{n.k}}</span></div></sc-for></div></div>
+<div class="pg-ph"><img src="img/on-recepcija.webp" alt="{{u.alt2}}" width="1200" height="896" loading="lazy" style="object-position: 50% 50%"></div>
+</div></section>
+<section class="pg-sec"><div class="pg-wrap">
+<div class="pg-head"><p class="pg-eb">{{u.vEb}}</p><h2 class="pg-h2">{{u.vH}}</h2></div>
+<div class="pa-vals"><sc-for list="{{vals}}" as="v" hint-placeholder-count="3"><div class="pa-val"><span class="pa-n">{{v.n}}</span><h3>{{v.h}}</h3><p>{{v.p}}</p></div></sc-for></div>
+</div></section>
+<dc-import name="US-Tim" lang="{{lang}}" hint-size="100%,1400px"></dc-import>
+<dc-import name="US-KontaktForma" lang="{{lang}}" hint-size="100%,1000px"></dc-import>
+</main>
+<dc-import name="US-Footer" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
+var PA_U = {
+  en: { eb: 'About us', h1: 'A small clinic with one plan for your whole trip.', sub: 'Orion Clinic is a plastic surgery, aesthetic medicine and hair restoration clinic in Brickell, Miami, with an accredited outpatient surgery center and partner recovery suites.', cta: 'Plan your visit', video: 'Free virtual consultation',
+    alt1: 'The Orion Clinic team of surgeons, nurses and coordinators standing in the clinic hallway',
+    stEb: 'How we started', stH: 'Patients asked for a plan, not just a price.',
+    st: ['Most of our patients fly in from another city or country. Before surgery, they worried about more than the procedure. They worried about the flight, where to stay and the first days of recovery.', 'So we partnered with recovery suites 5 minutes away and added patient coordinators. Sofia and Maria run your plan from the first call to your last follow-up.', 'Your surgeon handles your care. Your coordinator handles everything else, in English and Spanish.'],
+    nums: [{ v: '3', k: 'specialties, one team' }, { v: '12', k: 'partner recovery suites' }, { v: '5 min', k: 'to the clinic' }],
+    alt2: 'A coordinator at the front desk walks a patient with a suitcase through her plan',
+    vEb: 'How we work', vH: 'Three things we always do.',
+    vals: [{ h: 'A plan before you travel', p: 'Before you leave home, you know your day-by-day schedule, where you’ll stay, who picks you up and your estimated price. No surprises when you land.' }, { h: 'A coordinator by your side', p: 'Sofia and Maria line up your flight, suite and appointments. Text them any day, 8am–10pm ET, in English or Spanish.' }, { h: 'Your recovery sets the timeline', p: 'Your surgeon decides how many days you stay, based on your procedure. If you need more time, we tell you right away.' }] },
+  es: { eb: 'Nosotros', h1: 'Una clínica pequeña con un solo plan para todo tu viaje.', sub: 'Orion Clinic es una clínica de cirugía plástica, medicina estética y restauración capilar en Brickell, Miami, con un centro quirúrgico ambulatorio acreditado y suites de recuperación asociadas.', cta: 'Planea tu visita', video: 'Consulta virtual gratis',
+    alt1: 'El equipo de Orion Clinic, cirujanos, enfermeras y coordinadoras, en el pasillo de la clínica',
+    stEb: 'Cómo empezamos', stH: 'Los pacientes pedían un plan, no solo un precio.',
+    st: ['La mayoría de nuestros pacientes vienen en avión desde otra ciudad o país. Antes de la cirugía, no solo les preocupaba el procedimiento. También el vuelo, dónde quedarse y los primeros días de recuperación.', 'Por eso trabajamos con suites de recuperación a 5 minutos y sumamos coordinadoras. Sofia y Maria llevan tu plan desde la primera llamada hasta tu último control.', 'Tu cirujano se ocupa de tu atención. Tu coordinadora se ocupa de todo lo demás, en inglés y español.'],
+    nums: [{ v: '3', k: 'especialidades, un equipo' }, { v: '12', k: 'suites de recuperación asociadas' }, { v: '5 min', k: 'a la clínica' }],
+    alt2: 'Una coordinadora en la recepción le explica su plan a una paciente con maleta',
+    vEb: 'Cómo trabajamos', vH: 'Tres cosas que siempre hacemos.',
+    vals: [{ h: 'Un plan antes de viajar', p: 'Antes de salir de casa, sabes tu horario día por día, dónde te quedas, quién te recoge y tu precio estimado. Sin sorpresas al llegar.' }, { h: 'Una coordinadora a tu lado', p: 'Sofia y Maria organizan tu vuelo, tu suite y tus citas. Escríbeles cualquier día, de 8am a 10pm ET, en inglés o español.' }, { h: 'Tu recuperación marca los tiempos', p: 'Tu cirujano decide cuántos días te quedas, según tu procedimiento. Si necesitas más tiempo, te lo decimos de inmediato.' }] }
+};
+var ORL = { get: function () { try { return window.localStorage.getItem('orion-us-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } }, set: function (l) { try { window.localStorage.setItem('orion-us-lang', l); } catch (e) {} }, watch: function (cb) { try { var h = function (e) { if (e.key === 'orion-us-lang') cb(e.newValue === 'es' ? 'es' : 'en'); }; window.addEventListener('storage', h); return function () { window.removeEventListener('storage', h); }; } catch (e) { return function () {}; } } };
+var ORA0 = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || !('IntersectionObserver' in w) || !w.Element || !w.Element.prototype.animate) return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var done = new WeakSet(), on = new WeakSet(), tm = [];
+  var io = new IntersectionObserver(function (es) {
+    var k = 0;
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target);
+      e.target.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(k++, 4) * 110, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' }); });
+  }, { rootMargin: '0px 0px 6% 0px' });
+  var scan = function () {
+    var vh = w.innerHeight;
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (done.has(el)) return; done.add(el);
+      for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      on.add(el); io.observe(el);
+    });
+  };
+  tm.push(setTimeout(scan, 80), setTimeout(scan, 900), setTimeout(scan, 2500));
+  return function () { tm.forEach(clearTimeout); io.disconnect(); };
+};
+var ORG_LOAD = function () {
+  var w = window;
+  if (w.__orG) return w.__orG;
+  var add = function (src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.async = false; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); };
+  var to = new Promise(function (res) { setTimeout(function () { res(false); }, 5000); });
+  var ld = (w.gsap && w.ScrollTrigger ? Promise.resolve() : add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(function () { return add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'); }))
+    .then(function () { return w.Lenis ? null : add('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').catch(function () {}); })
+    .then(function () { return !!(w.gsap && w.ScrollTrigger); }, function () { return false; });
+  w.__orG = Promise.race([ld, to]);
+  return w.__orG;
+};
+var ORG_LENIS = function () {
+  var w = window, g = w.gsap, ST = w.ScrollTrigger;
+  if (w.__orLenis || !w.Lenis) return;
+  var de = document.documentElement;
+  if (de.scrollHeight < w.innerHeight * 1.3) return;
+  try {
+    if (!document.getElementById('or-lenis-css')) { var st = document.createElement('style'); st.id = 'or-lenis-css'; st.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}'; document.head.appendChild(st); }
+    var l = new w.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    w.__orLenis = l; l.on('scroll', ST.update);
+    g.ticker.add(function (t) { l.raf(t * 1000); }); g.ticker.lagSmoothing(0);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var id = a.getAttribute('href').slice(1); var el = id && document.getElementById(id); if (!el) return; e.preventDefault(); l.scrollTo(el, { offset: 0 }); });
+  } catch (e) {}
+};
+var ORA = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || typeof document === 'undefined') return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var dead = false, stop = null;
+  ORG_LOAD().then(function (ok) {
+    if (dead) return;
+    if (!ok) { stop = ORA0(sel); return; }
+    var g = w.gsap, ST = w.ScrollTrigger; g.registerPlugin(ST);
+    var done = new WeakSet(), on = new WeakSet(), trs = [], tm = [];
+    var scan = function () {
+      if (dead) return;
+      var vh = w.innerHeight, batch = [];
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (done.has(el)) return; done.add(el);
+        for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+        if (el.getBoundingClientRect().top < vh * 0.92) return;
+        on.add(el); batch.push(el);
+      });
+      if (!batch.length) return;
+      trs = trs.concat(ST.batch(batch, { start: 'top 106%', once: true, batchMax: 5, onEnter: function (els) { g.from(els, { opacity: 0, y: 36, duration: 0.9, ease: 'expo.out', stagger: 0.11, overwrite: 'auto', clearProps: 'opacity,transform' }); } }));
+      ST.refresh();
+    };
+    tm.push(setTimeout(scan, 80), setTimeout(function () { ORG_LENIS(); scan(); }, 900), setTimeout(scan, 2500));
+    stop = function () { tm.forEach(clearTimeout); trs.forEach(function (t) { t.kill(); }); };
+  });
+  return function () { dead = true; if (stop) stop(); };
+};
+var ORA_SEL = '.oc-sec .oc-wrap:not(.oc-g) > :not(.oc-content), .oc-sec .oc-content > *, .oc-sec .oc-g > *, .oo-sec .oo-wrap > :not(.oo-cards), .oo-cards > *, .ot-sec .ot-wrap:not(.ot-g) > :not(.ot-content), .ot-sec .ot-g > :not(.ot-sticky), .ot-content > *, .ot-strip > *, .pg-sec .pg-wrap > :not(.pa-vals):not(.pc-cards), .pa-vals > *, .pc-cards > *, .pc-area, .mp-sec .mp-wrap > *';
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: ORL.get() }; }
+  componentDidMount() { var self = this; this._ora = ORA(ORA_SEL); this._unl = ORL.watch(function (l) { if (l !== self.state.lang) self.setState({ lang: l }); }); }
+  componentWillUnmount() { if (this._ora) this._ora(); if (this._unl) this._unl(); }
+  renderVals() { var self = this, L = this.state.lang; return { vals: PA_U[L].vals.map(function (v, i) { return { n: '0' + (i + 1), h: v.h, p: v.p }; }), u: PA_U[L], lang: L, onLang: function (l) { ORL.set(l); self.setState({ lang: l }); } }; }
+}
+</script>

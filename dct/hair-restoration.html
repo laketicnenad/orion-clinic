@@ -1,0 +1,587 @@
+<x-dc>
+<helmet>
+<style>
+p,li,blockquote,figcaption,dd{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+body{margin:0}
+.oo{--bg:#F7F7F6;--bg2:#EEF0F2;--card:#FCFCFB;--ink:#16191C;--mut:#555B62;--ln:#D3D7DB;--ln2:#E3E6E9;--acc:#24406B;--accd:#1A3052;--accdd:#132440;--accl:#E4EAF2;--acc2:#C9D5E6;--dk:#16191C;--dk2:#1F2428;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--dacc:#9DB4D6;--bmut:#B9C5D8;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.oo *{box-sizing:border-box}
+.oo :where(h1,h2,h3,h4,p,ol,ul,li){margin:0;padding:0;list-style:none}
+.oo :where(a){color:inherit;text-decoration:none}
+.oo button{font:inherit;color:inherit;cursor:pointer}
+.oo-wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.oo-sec{padding:96px 0}
+.oo-alt{background:var(--bg2)}
+.oo-dark{background:var(--dk);color:var(--dtx)}
+.oo-head{display:flex;flex-direction:column;gap:12px}
+.oo-eb{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.oo-dark .oo-eb{color:var(--dacc)}
+.oo-h1{font-size:72px;line-height:.98;letter-spacing:-.046em;font-weight:500;text-wrap:balance}
+.oo-h2{font-size:44px;line-height:1.04;letter-spacing:-.036em;font-weight:500;max-width:18ch;text-wrap:balance}
+.oo-sub{font-size:19px;line-height:1.5;color:var(--mut);max-width:54ch}
+.oo-dark .oo-sub{color:#C3C8CE}
+.oo-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.oo-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;border:1px solid var(--acc);background:var(--acc);color:#FFFFFF !important;white-space:nowrap}
+.oo-btn:hover{background:var(--accd);border-color:var(--accd)}
+.oo-btn2{background:transparent;color:var(--ink) !important;border-color:rgba(22,25,28,.28)}
+.oo-btn2:hover{background:var(--ink);color:var(--bg) !important}
+.oo-btnl{background:var(--dtx);border-color:var(--dtx);color:var(--ink) !important}
+.oo-btnl:hover{background:#FFFFFF;border-color:#FFFFFF}
+.oo-btng{background:rgba(233,235,237,.08);border-color:rgba(233,235,237,.32);color:var(--dtx) !important}
+.oo-link{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--acc) !important;min-height:44px}
+.oo-ph{position:relative;background:linear-gradient(160deg,#D9DDE1,#C3C9CF);overflow:hidden}
+.oo-phd{background:linear-gradient(160deg,#454D55,#22272C 70%)}
+.oo-phl{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);background:rgba(252,252,251,.82);color:#3B4148;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.45;padding:6px 9px;border-radius:4px}
+.oo-phd .oo-phl{background:rgba(10,12,14,.5);color:#D3D7DB}
+.oo-mk{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.oo-mk i{position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor}
+.oo-mk i:nth-child(1){left:1px;top:9px}.oo-mk i:nth-child(2){left:5px;top:5px}.oo-mk i:nth-child(3){left:9px;top:1px}
+.oo-note{font-size:13px;color:var(--mut);line-height:1.5}
+.oo-demo{background:var(--accdd);color:var(--dtx);font-size:13px;text-align:center;padding:9px 16px}
+.oo-hdi{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(233,235,237,.14)}
+.oo-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:-.035em}
+.oo-logo span{font-weight:400;opacity:.72}
+.oo-nav{display:flex;gap:4px;font-size:15px}
+.oo-nav a{height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:6px}
+.oo-nav a:hover,.oo-nav a.on{background:rgba(233,235,237,.1)}
+.oo-hr{display:flex;align-items:center;gap:10px}
+.oo-lang{display:flex;padding:3px;border-radius:999px;background:rgba(233,235,237,.1)}
+.oo-lang span{height:32px;min-width:40px;padding:0 10px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--dmut)}
+.oo-lang span.on{background:var(--dtx);color:var(--ink)}
+.oo-burger{display:none;width:44px;height:44px;border:0;background:none;align-items:center;justify-content:center;padding:0;color:var(--dtx)}
+.oo-ov{position:fixed;inset:0;background:rgba(16,19,22,.6);z-index:40}
+.oo-menu{position:fixed;top:0;right:0;bottom:0;width:min(88%,360px);background:var(--dk);color:var(--dtx);z-index:41;padding:12px 20px 28px;display:flex;flex-direction:column;gap:16px;animation:ooSlide .3s var(--ei) both}
+.oo-menu nav{display:flex;flex-direction:column}
+.oo-menu nav a{min-height:56px;display:flex;align-items:center;border-bottom:1px solid var(--dln);font-size:20px}
+.oo-crumb{display:flex;gap:8px;font-size:14px;color:var(--dmut)}
+.oo-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.oo-tabs a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(233,235,237,.2);font-size:14px;color:var(--dtx)}
+.oo-tabs a.on{background:var(--dtx);color:var(--ink);border-color:var(--dtx)}
+.oo-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:88px}
+.oo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--dln);border:1px solid var(--dln);border-radius:16px;overflow:hidden;margin-top:32px}
+.oo-stats>div{background:var(--dk2);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.oo-stats span{font-size:13px;color:var(--dmut)}
+.oo-stats b{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#FFFFFF}
+.oo-stats small{font-size:12.5px;color:var(--dmut)}
+.oo-himg{aspect-ratio:4/5;border-radius:20px}
+.oo-cards{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+.oo-card{background:var(--card);border:1px solid var(--ln2);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:300px minmax(0,1fr)}
+.oo-card:hover{border-color:var(--acc2)}
+.oo-card .oo-ph{min-height:240px}
+.oo-badge{position:absolute;right:12px;top:12px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);color:var(--acc)}
+.oo-cb{padding:26px 30px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.oo-cb h3{font-size:22px;font-weight:600;letter-spacing:-.022em;line-height:1.2}
+.oo-cb>p{font-size:16px;color:var(--mut);max-width:60ch}
+.oo-facts{display:grid;grid-template-columns:repeat(3,max-content);column-gap:0;margin-top:4px;align-self:flex-start;border:1px solid var(--ln2);border-radius:12px;background:var(--bg)}
+.oo-facts div{padding:10px 22px 10px 16px;display:flex;flex-direction:column;gap:2px}
+.oo-facts div+div{border-left:1px solid var(--ln2)}
+.oo-facts span{font-size:12px;color:var(--mut)}
+.oo-facts b{font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap}
+.oo-cf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.oo-cf .oo-btn{min-height:46px;padding:0 20px;font-size:15px}
+.oo-cf .oo-btn svg{margin-left:-2px}
+.oo-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:6px;border:1px solid var(--ln);background:var(--card);font-size:15px;font-weight:500}
+.oo-add:hover{border-color:var(--acc);color:var(--acc)}
+.oo-add.on{background:var(--accl);border-color:var(--acc2);color:var(--accd)}
+.oo-inc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.oo-inc ul{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oo-inc li{background:var(--card);border:1px solid var(--ln2);border-radius:16px;padding:18px;display:flex;gap:12px;font-size:15.5px;line-height:1.45}
+.oo-inc li .oo-mk{color:var(--acc);margin-top:5px}
+.oo-incimg{aspect-ratio:4/3;border-radius:16px;margin-top:20px}
+.oo-rule{grid-column:1/-1;background:var(--accl);color:var(--accdd);border-radius:14px;padding:16px 18px;font-size:15px}
+.oo-dl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.oo-row .oo-ph>img{object-position:50% 30%}
+.oo-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.oo-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,230px));gap:20px}
+.oo-doc{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--ln2);border-radius:20px;padding:12px 12px 20px}
+.oo-doc>div:last-child{padding:0 6px}
+.oo-doc .oo-ph{aspect-ratio:4/5;border-radius:12px}
+.oo-doc em{display:inline-block !important;margin-top:10px !important;padding:4px 10px;border-radius:999px;background:var(--accl);color:var(--accd);font-size:13px !important}
+.oo-doc b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.oo-doc span{display:block;font-size:14px;color:var(--mut)}
+.oo-doc em{display:block;font-style:normal;font-size:14px;font-weight:500;margin-top:8px}
+.oo-cta{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+.oo-ctab{display:flex;flex-direction:column;gap:12px}
+.oo-ctab .oo-btn{width:100%}
+.oo-ctab p{font-size:14px;color:var(--dmut);text-align:center;margin-top:4px}
+.oo-tray{position:fixed;left:0;right:0;margin:0 auto;width:min(1280px,calc(100% - 32px));bottom:16px;z-index:20;background:var(--dk);color:var(--dtx);border-radius:16px;padding:14px 16px 14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;animation:ooUp .3s var(--ei) both}
+.oo-tray b{font-weight:600}
+.oo-tray span{color:var(--dmut);font-size:14px}
+.oo-ft{background:var(--dk);color:var(--dmut);font-size:13px;padding:32px 0;border-top:1px solid var(--dln)}
+.oo-fti{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.oo-fti nav{display:flex;gap:20px;flex-wrap:wrap}
+.oo-fti a{color:var(--dtx);min-height:44px;display:inline-flex;align-items:center}
+@keyframes ooSlide{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ooUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.oo *{animation:none !important}}
+@media (max-width:1040px){.oo-nav{display:none}.oo-burger{display:flex}.oo-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.oo-hero,.oo-inc,.oo-cta,.oo-dl{grid-template-columns:minmax(0,1fr)}.oo-card{grid-template-columns:minmax(0,1fr)}.oo-card .oo-ph{min-height:0;height:200px}}
+@media (max-width:768px){
+.oo{font-size:16px}
+.oo-wrap{padding:0 16px}
+.oo-sec{padding:64px 0}
+.oo-hdi{height:64px}
+.oo-hr .oo-lang,.oo-hr .oo-btn{display:none}
+.oo-h1{font-size:42px;line-height:1.02}
+.oo-h2{font-size:30px}
+.oo-sub{font-size:17px}
+.oo-hero{padding-top:28px;padding-bottom:56px;gap:28px}
+.oo-himg{aspect-ratio:4/3}
+.oo-stats{grid-template-columns:minmax(0,1fr)}
+.oo-facts{grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch}.oo-facts div{padding:10px 8px 10px 12px}.oo-facts b{white-space:normal;font-size:14.5px}
+.oo-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.oo-inc ul{grid-template-columns:minmax(0,1fr)}
+.oo-btns{flex-direction:column;align-items:stretch}
+.oo-btn{width:100%}
+.oo-cf{flex-direction:column;align-items:stretch}
+.oo-cf .oo-btn,.oo-add{width:100%;justify-content:center}
+.oo-tray{flex-direction:column;align-items:stretch;padding:14px}
+}
+.oo-hero{align-items:start !important;padding-top:56px !important}
+.oo-h1{max-width:14ch}
+.oo-hero .oo-himg{aspect-ratio:5/4}
+.oo-strip{display:inline-flex;flex-wrap:wrap;margin-top:28px;border:1px solid var(--dln);border-radius:14px;background:var(--dk2)}
+.oo-strip>div{padding:14px 22px;font-size:15px;color:var(--dmut);display:flex;align-items:baseline;gap:6px}
+.oo-strip>div+div{border-left:1px solid var(--dln)}
+.oo-strip b{font-size:19px;font-weight:700;letter-spacing:-.02em;color:#FFFFFF;white-space:nowrap}
+.oo-lang button{border:0;background:none;height:32px;min-width:40px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dmut)}
+.oo-lang button.on{background:var(--dtx);color:var(--ink)}
+.oo-how{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:15px;color:var(--accdd);background:var(--accl);border-radius:12px;padding:12px 16px;max-width:680px}
+.oo-how .oo-mk{color:var(--acc);margin-top:5px}
+.oo-row{background:var(--card);border:1px solid var(--ln2);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.oo-row .oo-ph{min-height:300px;display:block}
+.oo-phlink{transition:opacity .2s var(--ei)}
+.oo-phlink:hover{opacity:.9}
+.oo-tl{display:inline-flex;align-items:center;gap:10px}
+.oo-tl svg{color:var(--acc);transition:transform .2s var(--ei)}
+.oo-tl:hover{color:var(--acc)}
+.oo-tl:hover svg{transform:translateX(3px)}
+.oo-rb{padding:32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.oo-rb h3{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.oo-rb>p{font-size:16px;color:var(--mut)}
+.oo-rf{display:flex;flex-wrap:wrap;gap:8px}
+.oo-rf>span{font-size:14px;color:var(--mut);padding:7px 12px;border-radius:999px;background:var(--bg2)}
+.oo-rf b{color:var(--ink);font-weight:700}
+.oo-rb .oo-add{align-self:flex-start;margin-top:6px}
+.oo-incw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
+.oo-incw .oo-incimg{flex:1;min-height:260px;aspect-ratio:auto;margin-top:28px}
+.oo-incl{background:var(--card);border:1px solid var(--ln2);border-radius:20px;padding:8px 28px}
+.oo-incl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;font-size:16.5px;line-height:1.45}
+.oo-incl li+li{border-top:1px solid var(--ln2)}
+.oo-incl li b{font-size:14px;font-weight:600;color:var(--acc);padding-top:2px}
+.oo-rule2{margin-top:16px;background:var(--accl);color:var(--accdd);border-radius:16px;padding:18px 22px;font-size:15.5px;display:flex;gap:12px}
+.oo-rule2 .oo-mk{color:var(--acc);margin-top:5px}
+.oo-dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.oo-dh1{grid-column:span 1}.oo-dh2{grid-column:span 2}.oo-dh3{grid-column:1/-1;margin-bottom:20px}
+.oo-dc{background:var(--card);border:1px solid var(--ln2);border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.oo-dc .oo-ph{aspect-ratio:4/5;border-radius:12px}
+.oo-dc h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:16px 8px 0}
+.oo-dc p{font-size:14.5px;color:var(--mut);margin:4px 8px 0;min-height:44px}
+.oo-dy{display:flex;justify-content:space-between;align-items:baseline;margin:14px 8px 4px;padding-top:12px;border-top:1px solid var(--ln2);font-size:14px;color:var(--mut)}
+.oo-dy b{font-size:16px;color:var(--ink);font-weight:700}
+@media (max-width:900px){.oo-row,.oo-incw{grid-template-columns:minmax(0,1fr)}.oo-row .oo-ph{min-height:220px}.oo-dg{grid-template-columns:repeat(2,minmax(0,1fr))}.oo-dh1,.oo-dh2{grid-column:1/-1}}
+@media (max-width:768px){.oo-rb{padding:20px}.oo-rb h3{font-size:22px}.oo-strip{display:flex;flex-direction:column}.oo-strip>div+div{border-left:0;border-top:1px solid var(--dln)}.oo-dg{grid-template-columns:minmax(0,1fr)}.oo-incl{padding:4px 18px}.oo-rb .oo-add{align-self:stretch}}
+.oo-mkbtn{cursor:pointer}
+.oo-mov{position:fixed;inset:0;background:rgba(16,19,22,.62);z-index:60;animation:ooFade .2s var(--ei) both}
+.oo-modal{position:fixed;left:0;right:0;top:4vh;margin:0 auto;width:min(1300px,calc(100% - 32px));max-height:92vh;overflow-y:auto;background:var(--dk);color:var(--dtx);border-radius:20px;z-index:61;animation:ooUp .3s var(--ei) both}
+.oo-mh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:28px 32px 8px}
+.oo-mh .oo-eb{color:var(--dacc)}
+.oo-mh h2{font-size:32px;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.oo-mh p{font-size:15px;color:var(--dmut)}
+.oo-mx{width:44px;height:44px;border-radius:50%;border:1px solid var(--dln);background:var(--dk2);color:var(--dtx);display:flex;align-items:center;justify-content:center;flex:none}
+.oo-mx:hover{border-color:var(--dtx)}
+.oo-mb{padding:20px 32px 32px}
+.oo-mf{display:flex;flex-direction:column;gap:22px}
+.oo-fs{display:flex;flex-direction:column;gap:10px}
+.oo-fsh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.oo-fsh i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px}
+.oo-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:10px;background:var(--bg2);gap:4px}
+.oo-seg button{min-height:42px;border:0;border-radius:7px;background:none;font-size:14px;font-weight:500;color:var(--mut);padding:6px 8px;line-height:1.25}
+.oo-seg button.on{background:var(--ink);color:#FFFFFF}
+.oo-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.oo-chips button{height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--card);font-size:14px;padding:0}
+.oo-chips button.lo{color:#8A9097;border-style:dashed}
+.oo-chips button:hover{border-color:var(--acc)}
+.oo-chips button.on{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.oo-hint{font-size:13.5px;color:var(--mut)}
+.oo-check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px;position:relative}
+.oo-check input{position:absolute;opacity:0;width:1px;height:1px}
+.oo-box{width:22px;height:22px;border-radius:6px;border:1.5px solid #8A9097;display:flex;align-items:center;justify-content:center;flex:none;color:transparent;background:var(--card)}
+.oo-check input:checked+.oo-box{background:var(--acc);border-color:var(--acc);color:#FFFFFF}
+.oo-check input:focus-visible+.oo-box{box-shadow:0 0 0 3px var(--acc2)}
+.oo-cmb{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--card)}
+.oo-cmb:hover{border-color:var(--acc)}
+.oo-cmb.on{border-color:var(--acc);background:var(--accl)}
+.oo-cbt b{display:block;font-size:16px;font-weight:600}
+.oo-cbt small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+.oo-sw{width:40px;height:24px;border-radius:999px;background:#C3C9CF;position:relative;flex:none;transition:background .2s var(--ei)}
+.oo-sw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;transition:transform .2s var(--ei)}
+.oo-cmb.on .oo-sw{background:var(--acc)}
+.oo-cmb.on .oo-sw i{transform:translateX(16px)}
+.oo-mp{background:var(--card);border:1px solid var(--ln2);border-radius:16px;overflow:hidden}
+.oo-mpb{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.oo-lb2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.oo-days li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--ln2);font-size:15px;line-height:1.45}
+.oo-days .oo-dl{white-space:nowrap;align-self:start;justify-self:start;font-size:12.5px;font-weight:600;color:var(--accd);background:var(--accl);border-radius:999px;padding:2px 10px;margin-top:1px}
+.oo-warn{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:var(--accl);color:var(--accdd);font-size:15px}
+.oo-warn .oo-btn{align-self:flex-start;min-height:44px}
+.oo-mpf{padding:18px 22px 22px;border-top:1px solid var(--ln2);display:flex;flex-direction:column;gap:10px}
+.oo-big{font-size:32px;font-weight:700;letter-spacing:-.035em;color:var(--accd);line-height:1.1}
+.oo-xl{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.oo-send{display:flex;gap:8px;margin-top:6px}
+.oo-send input{flex:1;min-width:0;height:52px;border:1px solid var(--ln);border-radius:8px;padding:0 14px;font:inherit;font-size:16px;background:var(--bg)}
+.oo-send input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.oo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.oo-ok{padding:14px 16px;border-radius:12px;background:var(--accl);color:var(--accdd);font-size:15px}
+@keyframes ooFade{from{opacity:0}to{opacity:1}}
+@media (max-width:860px){.oo-mb{grid-template-columns:minmax(0,1fr);padding:20px}.oo-mh{padding:20px}.oo-mh h2{font-size:26px}.oo-modal{top:0;max-height:100vh;height:100vh;width:100%;border-radius:0}.oo-send{flex-direction:column}.oo-chips{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.oo-inc2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:stretch}
+.oo-incc{display:flex;flex-direction:column;gap:28px}
+.oo-incimg2{border-radius:20px;min-height:360px;align-self:stretch}
+.oo-incimg2>img{object-position:50% 50%}
+.oo-incl2{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
+.oo-incl2 li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--ln);font-size:17px;line-height:1.45}
+.oo-incl2 .oo-mk{color:var(--acc);margin-top:6px}
+.oo-docl{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.oo-doc2{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;background:var(--card);border:1px solid var(--ln2);border-radius:24px;padding:16px;align-items:center}
+.oo-doc2 .oo-ph{aspect-ratio:4/5;border-radius:16px}
+.oo-docb{padding:16px 24px 16px 0;display:flex;flex-direction:column;gap:14px}
+.oo-docb h3{font-size:34px;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.oo-lb3{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.oo-role{font-size:16px;color:var(--mut)}
+.oo-docb>p:not(.oo-lb3):not(.oo-role){font-size:16px;max-width:52ch}
+.oo-tags{display:flex;flex-wrap:wrap;gap:8px}
+.oo-tags span{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--bg2)}
+.oo-rbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.oo-rbtns .oo-btn{min-height:48px}
+@media (max-width:900px){.oo-inc2,.oo-doc2{grid-template-columns:minmax(0,1fr)}.oo-incimg2{min-height:0;aspect-ratio:4/3;align-self:auto}.oo-docb{padding:4px 8px 12px}.oo-docb h3{font-size:28px}}
+
+/* ukljuceno i lekari */
+.oo-incban{border-radius:24px;aspect-ratio:21/8;margin-top:40px}
+.oo-incban>img{object-position:50% 55%}
+.oo-inct{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:-64px 32px 0;position:relative;z-index:1}
+.oo-inct li{background:var(--card);border:1px solid var(--ln2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.45}
+.oo-inct .oo-mk{color:var(--acc)}
+.oo-hc{align-items:center;text-align:center}
+.oo-hc .oo-h2{margin-left:auto;margin-right:auto}
+.oo-dgrid{display:grid;gap:20px;margin-top:40px;justify-content:center}
+.oo-dgrid.n1{grid-template-columns:minmax(0,440px)}
+.oo-dgrid.n2{grid-template-columns:repeat(2,minmax(0,440px))}
+.oo-dgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.oo-dcard{background:var(--card);border:1px solid var(--ln2);border-radius:24px;padding:12px;display:flex;flex-direction:column}
+.oo-dimg{aspect-ratio:4/5;border-radius:16px}
+.oo-dimg>img{object-position:50% 18%}
+.oo-dyr{position:absolute;left:14px;top:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(252,252,251,.88);color:var(--accd)}
+.oo-dbody{padding:20px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.oo-dbody h3{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.oo-dbio{font-size:15.5px}
+.oo-dbody .oo-tags{margin-top:6px}
+@media (max-width:900px){.oo-inct{margin:-48px 16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.oo-incban{aspect-ratio:16/10}.oo-dgrid.n2,.oo-dgrid.n3{grid-template-columns:minmax(0,1fr)}.oo-dgrid{justify-content:stretch}.oo-dgrid.n1{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.oo-inct{grid-template-columns:minmax(0,1fr);margin:-40px 12px 0}.oo-incban{aspect-ratio:4/3}}
+
+/* animacije */
+@keyframes OoRv{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes OoIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.oo-ph>img{transition:transform 1.2s var(--ei)}.oo-ph:hover>img,a:hover>.oo-ph>img,a:hover .oo-ph>img,article:hover .oo-ph>img{transform:scale(1.035)}
+.oo-hero > *{animation:OoIn .9s var(--ei) both}.oo-hero > *:nth-child(2){animation-delay:.12s}.oo-hero > *:nth-child(3){animation-delay:.24s}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="oo">
+<dc-import name="US-Header" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,124px"></dc-import>
+<div class="oo-dark">
+<section class="oo-wrap oo-hero" id="top">
+<div>
+<h1 class="oo-h1">{{ar.title}}</h1>
+<p class="oo-sub" style="margin-top: 20px; max-width: 44ch">{{ar.lead}}</p>
+<div class="oo-btns"><a href="index.html#planner" class="oo-btn oo-btnl">{{u.cta}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="index.html" class="oo-btn oo-btng">{{u.video}}</a></div>
+<div class="oo-strip"><div><b>{{ar.from}}</b></div><div><b>{{ar.count}}</b></div><div><b>{{ar.daysV}}</b> {{ar.daysL}}</div></div>
+</div>
+<div class="oo-ph oo-phd oo-himg"><img src="{{ar.himg}}" alt="{{ar.title}}" width="1100" loading="eager"></div>
+</section>
+</div>
+
+<main>
+<section class="oo-sec" id="treatments">
+<div class="oo-wrap">
+<div class="oo-head"><p class="oo-eb">{{u.listEb}}</p><h2 class="oo-h2">{{ar.listH}}</h2><p class="oo-sub">{{u.listSub}}</p></div>
+<div class="oo-cards">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<article class="oo-row">
+<sc-if value="{{c.hasPage}}" hint-placeholder-val="{{ false }}"><a href="{{c.href}}" class="oo-ph oo-phlink" aria-label="{{c.n}}"><img src="{{c.img}}" alt="{{c.n}}" width="900" height="725" loading="lazy" style="{{c.ist}}"></a></sc-if><sc-if value="{{c.noPage}}" hint-placeholder-val="{{ true }}"><div class="oo-ph"><img src="{{c.img}}" alt="{{c.n}}" width="900" height="725" loading="lazy" style="{{c.ist}}"></div></sc-if>
+<div class="oo-rb">
+<sc-if value="{{c.hasPage}}" hint-placeholder-val="{{ false }}"><h3><a href="{{c.href}}" class="oo-tl">{{c.n}}<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></h3></sc-if><sc-if value="{{c.noPage}}" hint-placeholder-val="{{ true }}"><h3>{{c.n}}</h3></sc-if>
+<p>{{c.d}}</p>
+<div class="oo-rf"><span><b>{{c.p}}</b></span><span><b>{{c.t}}</b> {{u.dur}}</span><span><b>{{c.m}}</b> {{u.inBg}}</span></div>
+<div class="oo-rbtns"><button type="button" class="oo-btn oo-mkbtn" onClick="{{c.open}}">{{u.make}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><a href="index.html" class="oo-btn oo-btn2">{{u.consult}}</a></div>
+</div>
+</article>
+</sc-for>
+</div>
+
+</div>
+</section>
+
+<section class="oo-sec oo-alt" id="included">
+<div class="oo-wrap">
+<div class="oo-head"><p class="oo-eb">{{ar.incEb}}</p><h2 class="oo-h2">{{ar.incH}}</h2><p class="oo-sub">{{ar.rule}}</p></div>
+<div class="oo-ph oo-incban"><img src="img/x-89996215.webp" alt="{{u.recAlt}}" width="1100" loading="lazy"></div>
+<ul class="oo-inct"><sc-for list="{{ar.inc}}" as="i" hint-placeholder-count="5"><li><span class="oo-mk"><i></i><i></i><i></i></span><p>{{i}}</p></li></sc-for></ul>
+</div>
+</section>
+
+<section class="oo-sec" id="team">
+<div class="oo-wrap">
+<div class="oo-head oo-hc"><p class="oo-eb">{{u.docEb}}</p><h2 class="oo-h2">{{ar.docH}}</h2></div>
+<div class="{{docCls}}"><sc-for list="{{ar.docs}}" as="d" hint-placeholder-count="2"><article class="oo-dcard">
+<div class="oo-ph oo-dimg"><img src="{{d.img}}" alt="{{d.alt}}" width="720" height="894" loading="lazy"><span class="oo-dyr">{{d.y}} {{u.expS}}</span></div>
+<div class="oo-dbody"><h3>{{d.n}}</h3><p class="oo-role">{{d.r}}</p><p class="oo-dbio">{{d.bio}}</p><div class="oo-tags"><sc-for list="{{d.tags}}" as="tg" hint-placeholder-count="3"><span>{{tg}}</span></sc-for></div></div>
+</article></sc-for></div>
+</div>
+</section>
+</main>
+
+
+<sc-if value="{{mOpen}}" hint-placeholder-val="{{ false }}">
+<div class="oo-mov" onClick="{{mClose}}"></div>
+<div class="oo-modal" role="dialog" aria-modal="true" aria-label="{{m.name}}">
+<div class="oo-mh"><div style="display: flex; flex-direction: column; gap: 6px"><p class="oo-eb">{{u.mEb}}</p><h2>{{m.name}}</h2><p>{{m.sub}}</p></div><button type="button" class="oo-mx" aria-label="{{u.close}}" onClick="{{mClose}}"><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+<div class="oo-mb"><dc-import name="US-Planer" treat="{{m.id}}" lang="{{lang}}" hint-size="100%,980px"></dc-import></div>
+</div>
+</sc-if>
+<dc-import name="US-Footer" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,560px"></dc-import>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"area":{"editor":"enum","options":["kosa","hirurgija","medicina"],"default":"kosa"},"$preview":{"width":1440,"height":3600}}'>
+var OO_U = {
+  en: { menu: 'Menu', close: 'Close', cta: 'Plan your visit', video: 'Free virtual consultation',
+    listEb: 'Treatments and prices', listSub: 'Prices are estimates in USD. Your provider confirms the treatment, length of stay and final price after your consultation.',
+    make: 'Build my plan', consult: 'Complimentary consultation', expS: 'of experience', mEb: 'Visit plan', mSub: 'Pick where you’re coming from and how many days you can stay. Your plan and price update right away.',
+    dur: 'treatment time', inBg: 'in Miami', recAlt: 'Partner recovery suite: a bed by the window, a small kitchen behind it', docEb: 'Your providers', exp: 'Experience' },
+  es: { menu: 'Menú', close: 'Cerrar', cta: 'Planifica tu visita', video: 'Consulta virtual gratis',
+    listEb: 'Tratamientos y precios', listSub: 'Los precios son estimados en USD. Tu especialista confirma el tratamiento, los días de estadía y el precio final después de tu consulta.',
+    make: 'Armar mi plan', consult: 'Consulta de cortesía', expS: 'de experiencia', mEb: 'Plan de visita', mSub: 'Elige desde dónde vienes y cuántos días puedes quedarte. Tu plan y el precio se actualizan al instante.',
+    dur: 'duración', inBg: 'en Miami', recAlt: 'Suite de recuperación asociada: cama junto a la ventana y una pequeña cocina detrás', docEb: 'Tus especialistas', exp: 'Experiencia' }
+};
+var OO_IMG = {
+  kosa: { himg: 'img/oblast-kosa.webp', docs: ['img/x-7c091917.webp'], items: [['img/t-fue.webp'], ['img/t-dhi.webp'], ['img/t-brada-obrve.webp'], ['img/t-prp-kosa.webp']] },
+  hirurgija: { himg: 'img/oblast-hirurgija.webp', docs: ['img/x-454535b7.webp', 'img/dr-jelena.webp', 'img/dr-nikola.webp'], items: [['img/t-blefaroplastika.webp'], ['img/t-rinoplastika.webp'], ['img/t-povecanje-grudi.webp'], ['img/t-liposukcija.webp', 'object-position:50% 85%'], ['img/t-abdominoplastika.webp'], ['img/t-facelift.webp'], ['img/t-usi.webp']] },
+  medicina: { himg: 'img/oblast-medicina.webp', docs: ['img/dr-mila.webp'], items: [['img/t-skin-booster.webp', 'object-position:50% 14%'], ['img/t-mimicne-bore.webp', 'object-position:50% 62%'], ['img/t-hifu.webp', 'object-position:50% 62%'], ['img/t-fileri.webp', 'object-position:50% 62%'], ['img/t-laser.webp', 'object-position:50% 58%'], ['img/t-prp-lice.webp', 'object-position:50% 62%']] }
+};
+var OO_T = {
+  en: {
+  kosa: {
+    title: 'Hair Restoration', lead: 'FUE and DHI hair transplants, beard and brows, and PRP. Dr. Steven Park does every treatment at our accredited outpatient surgery center.',
+    from: 'from $1,500', count: '4 treatments', daysV: 'from 2 days', daysL: 'in Miami', listH: 'Four treatments for hair, beard and brows.',
+    incEb: 'What’s included', incH: 'For transplants, your recovery suite is part of the price.',
+    inc: ['Partner recovery suite for the nights in your plan, 5 minutes from the clinic', 'Airport pickup at MIA and a private car to every appointment', 'First wash and a check at the clinic before you fly home', 'Virtual follow-ups at day 7, day 30, 6 months and 12 months'],
+    rule: 'We don’t do a hair transplant and surgery in the same trip. The planner suggests two visits instead.',
+    docH: 'One provider does every hair treatment.',
+    docs: [{ n: 'Dr. Steven Park, MD', alt: 'Dr. Steven Park, hair restoration surgeon, smiling in the clinic hallway', r: 'Hair Restoration Surgeon', y: '11 years', bio: 'Does FUE and DHI transplants, beard and brows, and PRP. He draws your new hairline with you at the consultation.', tags: ['FUE', 'DHI', 'Beard & brows', 'PRP'] }],
+    items: [
+      { n: 'FUE hair transplant', d: 'We move hair follicles one by one from the back of your head to thinning areas.', p: '$6,000–$12,000', t: '6–8 hrs', m: 'from 2 days' },
+      { n: 'DHI hair transplant', d: 'We place follicles with a fine implanter pen, without opening channels first.', p: '$8,000–$14,000', t: '6–8 hrs', m: 'from 2 days' },
+      { n: 'Beard & brows', d: 'We move follicles from the back of your head to your beard, mustache or brows.', p: '$6,000–$9,000', t: '4–6 hrs', m: 'from 2 days' },
+      { n: 'PRP for hair', d: 'We inject plasma from your own blood into the scalp, over three sessions.', p: '$1,500–$2,400 for 3 sessions', t: '45 min', m: '1 day per session' }
+    ]
+  },
+  hirurgija: {
+    title: 'Plastic Surgery', lead: 'Face and body procedures at our accredited outpatient surgery center. You recover in a partner suite, 5 minutes from the clinic.',
+    from: 'from $6,500', count: '7 procedures', daysV: 'from 7 days', daysL: 'in Miami', listH: 'Seven procedures for face and body.',
+    incEb: 'What’s included', incH: 'For surgery, your recovery suite and rides are part of the price.',
+    inc: ['Pre-op visit and labs the day before surgery', 'Partner recovery suite for the nights in your plan', 'Aftercare nurse on call 24/7', 'Airport pickup at MIA and a private car to every appointment', 'In-person checks and virtual follow-ups at day 14 and day 30'],
+    rule: 'One surgery per trip. We only pair rhinoplasty with eyelid surgery, or liposuction with breast augmentation, with one extra day.',
+    docH: 'Two board-certified surgeons and an anesthesiologist.',
+    docs: [{ n: 'Dr. Mark Hayes, MD', alt: 'Dr. Mark Hayes, board-certified plastic surgeon, in navy scrubs', r: 'Board-Certified Plastic Surgeon · Medical Director', y: '18 years', bio: 'Does face procedures: nose, eyelids, facelift and ears. Sees patients in English and Spanish.', tags: ['Rhinoplasty', 'Eyelid surgery', 'Facelift', 'Ear surgery'] }, { n: 'Dr. Jennifer Cole, MD', alt: 'Dr. Jennifer Cole, board-certified plastic surgeon, in the clinic', r: 'Board-Certified Plastic Surgeon · Body', y: '12 years', bio: 'Does body procedures: breasts, liposuction and tummy tuck. Plans your recovery with your coordinator.', tags: ['Breast augmentation', 'Liposuction', 'Tummy tuck'] }, { n: 'Dr. Nicholas Grant, MD', alt: 'Dr. Nicholas Grant, board-certified anesthesiologist, in scrubs', r: 'Board-Certified Anesthesiologist', y: '15 years', bio: 'Leads anesthesia for every surgery. Meets you the day before and checks on you the first night.', tags: ['General anesthesia', 'Sedation', 'Recovery monitoring'] }],
+    items: [
+      { n: 'Eyelid surgery', d: 'We remove extra skin and fat from the upper or lower eyelids.', p: '$6,500–$9,000', t: '1–2 hrs', m: 'from 7 days' },
+      { n: 'Rhinoplasty', d: 'We reshape the nose and improve breathing when needed.', p: '$9,500–$13,000', t: '2–3 hrs', m: 'from 8 days' },
+      { n: 'Breast augmentation', d: 'We enlarge the breasts with implants. You choose shape and size with your surgeon.', p: '$8,500–$12,000', t: '1.5–2 hrs', m: 'from 7 days' },
+      { n: 'Liposuction', d: 'We remove fat from one or two areas of the body.', p: '$7,000–$11,000', t: '1–3 hrs', m: 'from 7 days' },
+      { n: 'Tummy tuck', d: 'We tighten the stomach muscles and remove extra skin.', p: '$11,000–$15,000', t: '2–3 hrs', m: 'from 9 days' },
+      { n: 'Facelift', d: 'We lift the skin and deeper layers of the face and neck.', p: '$15,000–$22,000', t: '3–4 hrs', m: 'from 9 days' },
+      { n: 'Ear surgery', d: 'We set ears that stick out closer to the head and fix their shape.', p: '$6,500–$8,500', t: '1–2 hrs', m: 'from 7 days' }
+    ]
+  },
+  medicina: {
+    title: 'Aesthetic Medicine', lead: 'Face treatments with no incisions. Most take under an hour, so you can come and go the same day.',
+    from: 'from $350', count: '6 treatments', daysV: 'from 1 day', daysL: 'in Miami', listH: 'Six treatments for one day in Miami.',
+    incEb: 'What’s included', incH: 'Your treatment, rides and follow-up are part of the price.',
+    inc: ['Skin check and consultation before every treatment', 'More than one treatment in a visit, if your provider recommends it', 'Virtual follow-up when needed', 'Airport pickup at MIA and a private car to the clinic', 'A partner suite if you stay longer, priced per night in the planner'],
+    rule: 'If you’re also having surgery, aesthetic treatments happen on day one, before the procedure, and never on the treated area.',
+    docH: 'Mila Torres, NP, does every face treatment.',
+    docs: [{ n: 'Mila Torres, NP', alt: 'Mila Torres, aesthetic nurse practitioner, in a treatment room', r: 'Aesthetic Nurse Practitioner', y: '9 years', bio: 'Does face treatments with no incisions. She checks your skin first, then suggests the treatment and amount.', tags: ['Fillers', 'Botox', 'HIFU', 'Laser', 'Skin boosters'] }],
+    items: [
+      { n: 'Dermal fillers', d: 'We restore volume to lips, cheeks, under-eyes or chin.', p: '$650–$900 per syringe', t: '30–45 min', m: '1 day' },
+      { n: 'Botox', d: 'We relax the muscles that cause lines on the forehead and around the eyes.', p: '$350–$650', t: '20 min', m: '1 day' },
+      { n: 'HIFU skin tightening', d: 'Focused ultrasound tightens the skin of the face and neck, with no incisions.', p: '$1,500–$3,000', t: '60–90 min', m: '1 day' },
+      { n: 'Skin boosters', d: 'Tiny injections of hyaluronic acid hydrate the face, neck and chest.', p: '$450–$700', t: '30 min', m: '1 day' },
+      { n: 'Fractional laser', d: 'Laser renews the skin surface and evens out skin tone.', p: '$800–$1,500', t: '45 min', m: '1 day' },
+      { n: 'PRP facial', d: 'We inject plasma from your own blood into the skin of the face.', p: '$600–$900', t: '45 min', m: '1 day' }
+    ]
+  }
+  },
+  es: {
+  kosa: {
+    title: 'Restauración capilar', lead: 'Trasplante capilar FUE y DHI, barba y cejas, y PRP. El Dr. Steven Park realiza cada tratamiento en nuestro centro quirúrgico ambulatorio acreditado.',
+    from: 'desde $1,500', count: '4 tratamientos', daysV: 'desde 2 días', daysL: 'en Miami', listH: 'Cuatro tratamientos para cabello, barba y cejas.',
+    incEb: 'Qué incluye', incH: 'En los trasplantes, tu suite de recuperación está incluida en el precio.',
+    inc: ['Suite de recuperación asociada por las noches de tu plan, a 5 minutos de la clínica', 'Recogida en el aeropuerto MIA y auto privado a cada cita', 'Primer lavado y revisión en la clínica antes de volver a casa', 'Seguimientos virtuales al día 7, al día 30, a los 6 y a los 12 meses'],
+    rule: 'No hacemos un trasplante capilar y una cirugía en el mismo viaje. El planificador te sugiere dos visitas.',
+    docH: 'Un solo especialista realiza cada tratamiento capilar.',
+    docs: [{ n: 'Dr. Steven Park, MD', alt: 'Dr. Steven Park, cirujano de restauración capilar, sonriendo en el pasillo de la clínica', r: 'Cirujano de restauración capilar', y: '11 años', bio: 'Realiza trasplantes FUE y DHI, barba y cejas, y PRP. Dibuja contigo tu nueva línea de cabello en la consulta.', tags: ['FUE', 'DHI', 'Barba y cejas', 'PRP'] }],
+    items: [
+      { n: 'Trasplante capilar FUE', d: 'Pasamos folículos uno a uno de la parte posterior de la cabeza a las zonas con poco cabello.', p: '$6,000–$12,000', t: '6–8 h', m: 'desde 2 días' },
+      { n: 'Trasplante capilar DHI', d: 'Colocamos los folículos con un implantador fino, sin abrir canales antes.', p: '$8,000–$14,000', t: '6–8 h', m: 'desde 2 días' },
+      { n: 'Barba y cejas', d: 'Pasamos folículos de la parte posterior de la cabeza a la barba, el bigote o las cejas.', p: '$6,000–$9,000', t: '4–6 h', m: 'desde 2 días' },
+      { n: 'PRP capilar', d: 'Inyectamos plasma de tu propia sangre en el cuero cabelludo, en tres sesiones.', p: '$1,500–$2,400 por 3 sesiones', t: '45 min', m: '1 día por sesión' }
+    ]
+  },
+  hirurgija: {
+    title: 'Cirugía plástica', lead: 'Procedimientos de cara y cuerpo en nuestro centro quirúrgico ambulatorio acreditado. Te recuperas en una suite asociada, a 5 minutos de la clínica.',
+    from: 'desde $6,500', count: '7 procedimientos', daysV: 'desde 7 días', daysL: 'en Miami', listH: 'Siete procedimientos para cara y cuerpo.',
+    incEb: 'Qué incluye', incH: 'En cirugía, tu suite de recuperación y los traslados están incluidos.',
+    inc: ['Visita preoperatoria y análisis el día antes de la cirugía', 'Suite de recuperación asociada por las noches de tu plan', 'Enfermera de cuidados posoperatorios disponible 24/7', 'Recogida en el aeropuerto MIA y auto privado a cada cita', 'Revisiones en persona y seguimientos virtuales al día 14 y al día 30'],
+    rule: 'Una cirugía por viaje. Solo combinamos rinoplastia con cirugía de párpados, o liposucción con aumento de senos, con un día extra.',
+    docH: 'Dos cirujanos certificados y un anestesiólogo.',
+    docs: [{ n: 'Dr. Mark Hayes, MD', alt: 'Dr. Mark Hayes, cirujano plástico certificado, con uniforme azul marino', r: 'Cirujano plástico certificado · Director médico', y: '18 años', bio: 'Realiza procedimientos faciales: nariz, párpados, lifting facial y orejas. Atiende en inglés y español.', tags: ['Rinoplastia', 'Cirugía de párpados', 'Lifting facial', 'Orejas'] }, { n: 'Dr. Jennifer Cole, MD', alt: 'Dra. Jennifer Cole, cirujana plástica certificada, en la clínica', r: 'Cirujana plástica certificada · Cuerpo', y: '12 años', bio: 'Realiza procedimientos corporales: senos, liposucción y abdominoplastia. Planifica tu recuperación con tu coordinadora.', tags: ['Aumento de senos', 'Liposucción', 'Abdominoplastia'] }, { n: 'Dr. Nicholas Grant, MD', alt: 'Dr. Nicholas Grant, anestesiólogo certificado, con uniforme quirúrgico', r: 'Anestesiólogo certificado', y: '15 años', bio: 'Dirige la anestesia en cada cirugía. Te ve el día antes y te revisa la primera noche.', tags: ['Anestesia general', 'Sedación', 'Monitoreo de recuperación'] }],
+    items: [
+      { n: 'Cirugía de párpados', d: 'Quitamos el exceso de piel y grasa de los párpados superiores o inferiores.', p: '$6,500–$9,000', t: '1–2 h', m: 'desde 7 días' },
+      { n: 'Rinoplastia', d: 'Cambiamos la forma de la nariz y mejoramos la respiración si hace falta.', p: '$9,500–$13,000', t: '2–3 h', m: 'desde 8 días' },
+      { n: 'Aumento de senos', d: 'Aumentamos los senos con implantes. Eliges forma y tamaño con tu cirujana.', p: '$8,500–$12,000', t: '1.5–2 h', m: 'desde 7 días' },
+      { n: 'Liposucción', d: 'Quitamos grasa de una o dos zonas del cuerpo.', p: '$7,000–$11,000', t: '1–3 h', m: 'desde 7 días' },
+      { n: 'Abdominoplastia', d: 'Tensamos los músculos del abdomen y quitamos el exceso de piel.', p: '$11,000–$15,000', t: '2–3 h', m: 'desde 9 días' },
+      { n: 'Lifting facial', d: 'Levantamos la piel y las capas profundas de la cara y el cuello.', p: '$15,000–$22,000', t: '3–4 h', m: 'desde 9 días' },
+      { n: 'Cirugía de orejas', d: 'Acercamos a la cabeza las orejas salientes y corregimos su forma.', p: '$6,500–$8,500', t: '1–2 h', m: 'desde 7 días' }
+    ]
+  },
+  medicina: {
+    title: 'Medicina estética', lead: 'Tratamientos faciales sin incisiones. La mayoría dura menos de una hora, así que puedes ir y volver el mismo día.',
+    from: 'desde $350', count: '6 tratamientos', daysV: 'desde 1 día', daysL: 'en Miami', listH: 'Seis tratamientos para un día en Miami.',
+    incEb: 'Qué incluye', incH: 'Tu tratamiento, los traslados y el seguimiento están incluidos.',
+    inc: ['Revisión de la piel y consulta antes de cada tratamiento', 'Más de un tratamiento por visita, si tu especialista lo recomienda', 'Seguimiento virtual cuando haga falta', 'Recogida en el aeropuerto MIA y auto privado a la clínica', 'Suite asociada si te quedas más tiempo, con precio por noche en el planificador'],
+    rule: 'Si también te operas, los tratamientos estéticos se hacen el primer día, antes del procedimiento, y nunca en la zona operada.',
+    docH: 'Mila Torres, NP, realiza cada tratamiento facial.',
+    docs: [{ n: 'Mila Torres, NP', alt: 'Mila Torres, enfermera practicante estética, en una sala de tratamiento', r: 'Enfermera practicante estética', y: '9 años', bio: 'Realiza tratamientos faciales sin incisiones. Primero revisa tu piel y luego te sugiere el tratamiento y la cantidad.', tags: ['Rellenos', 'Botox', 'HIFU', 'Láser', 'Skin boosters'] }],
+    items: [
+      { n: 'Rellenos dérmicos', d: 'Devolvemos volumen a labios, pómulos, ojeras o mentón.', p: '$650–$900 por jeringa', t: '30–45 min', m: '1 día' },
+      { n: 'Botox', d: 'Relajamos los músculos que causan las líneas de la frente y alrededor de los ojos.', p: '$350–$650', t: '20 min', m: '1 día' },
+      { n: 'Tensado de piel HIFU', d: 'El ultrasonido focalizado tensa la piel de la cara y el cuello, sin incisiones.', p: '$1,500–$3,000', t: '60–90 min', m: '1 día' },
+      { n: 'Skin boosters', d: 'Microinyecciones de ácido hialurónico hidratan la cara, el cuello y el escote.', p: '$450–$700', t: '30 min', m: '1 día' },
+      { n: 'Láser fraccionado', d: 'El láser renueva la superficie de la piel y empareja el tono.', p: '$800–$1,500', t: '45 min', m: '1 día' },
+      { n: 'PRP facial', d: 'Inyectamos plasma de tu propia sangre en la piel de la cara.', p: '$600–$900', t: '45 min', m: '1 día' }
+    ]
+  }
+  }
+};
+var OO_A = (function () { var o = {}; ['en', 'es'].forEach(function (l) { o[l] = {}; Object.keys(OO_T[l]).forEach(function (k) { var t = OO_T[l][k], im = OO_IMG[k];
+  o[l][k] = Object.assign({}, t, { himg: im.himg, docs: t.docs.map(function (d, i) { return Object.assign({}, d, { img: im.docs[i] }); }), items: t.items.map(function (it, i) { var x = Object.assign({}, it, { img: im.items[i][0] }); if (im.items[i][1]) x.ist = im.items[i][1]; return x; }) }); }); }); return o; })();
+var OO_HREF = { fue: 'hair-transplant.html', dhi: 'hair-transplant.html', brada: 'beard-and-brows.html', blef: 'eyelid-surgery.html', rino: 'rhinoplasty.html', grudi: 'breast-augmentation.html', lipo: 'liposuction.html', fil: 'botox-and-fillers.html', bore: 'botox-and-fillers.html', hifu: 'hifu.html' };
+var OO_N = {
+  kosa: [{ id: 'fue' }, { id: 'dhi' }, { id: 'brada' }, { id: 'prpk' }],
+  hirurgija: [{ id: 'blef' }, { id: 'rino' }, { id: 'grudi' }, { id: 'lipo' }, { id: 'abdo' }, { id: 'face' }, { id: 'usi' }],
+  medicina: [{ id: 'fil' }, { id: 'bore' }, { id: 'hifu' }, { id: 'booster' }, { id: 'laser' }, { id: 'prpl' }]
+};
+var ORL = { get: function () { try { return window.localStorage.getItem('orion-us-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } }, set: function (l) { try { window.localStorage.setItem('orion-us-lang', l); } catch (e) {} }, watch: function (cb) { try { var h = function (e) { if (e.key === 'orion-us-lang') cb(e.newValue === 'es' ? 'es' : 'en'); }; window.addEventListener('storage', h); return function () { window.removeEventListener('storage', h); }; } catch (e) { return function () {}; } } };
+var ORA0 = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || !('IntersectionObserver' in w) || !w.Element || !w.Element.prototype.animate) return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var done = new WeakSet(), on = new WeakSet(), tm = [];
+  var io = new IntersectionObserver(function (es) {
+    var k = 0;
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target);
+      e.target.animate([{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(k++, 4) * 110, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' }); });
+  }, { rootMargin: '0px 0px 6% 0px' });
+  var scan = function () {
+    var vh = w.innerHeight;
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (done.has(el)) return; done.add(el);
+      for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+      if (el.getBoundingClientRect().top < vh * 0.92) return;
+      on.add(el); io.observe(el);
+    });
+  };
+  tm.push(setTimeout(scan, 80), setTimeout(scan, 900), setTimeout(scan, 2500));
+  return function () { tm.forEach(clearTimeout); io.disconnect(); };
+};
+var ORG_LOAD = function () {
+  var w = window;
+  if (w.__orG) return w.__orG;
+  var add = function (src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.async = false; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); };
+  var to = new Promise(function (res) { setTimeout(function () { res(false); }, 5000); });
+  var ld = (w.gsap && w.ScrollTrigger ? Promise.resolve() : add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(function () { return add('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'); }))
+    .then(function () { return w.Lenis ? null : add('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js').catch(function () {}); })
+    .then(function () { return !!(w.gsap && w.ScrollTrigger); }, function () { return false; });
+  w.__orG = Promise.race([ld, to]);
+  return w.__orG;
+};
+var ORG_LENIS = function () {
+  var w = window, g = w.gsap, ST = w.ScrollTrigger;
+  if (w.__orLenis || !w.Lenis) return;
+  var de = document.documentElement;
+  if (de.scrollHeight < w.innerHeight * 1.3) return;
+  try {
+    if (!document.getElementById('or-lenis-css')) { var st = document.createElement('style'); st.id = 'or-lenis-css'; st.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}'; document.head.appendChild(st); }
+    var l = new w.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    w.__orLenis = l; l.on('scroll', ST.update);
+    g.ticker.add(function (t) { l.raf(t * 1000); }); g.ticker.lagSmoothing(0);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; var id = a.getAttribute('href').slice(1); var el = id && document.getElementById(id); if (!el) return; e.preventDefault(); l.scrollTo(el, { offset: 0 }); });
+  } catch (e) {}
+};
+var ORA = function (sel) {
+  var w = typeof window !== 'undefined' ? window : null;
+  if (!w || typeof document === 'undefined') return function () {};
+  try { if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {}; } catch (e) {}
+  var dead = false, stop = null;
+  ORG_LOAD().then(function (ok) {
+    if (dead) return;
+    if (!ok) { stop = ORA0(sel); return; }
+    var g = w.gsap, ST = w.ScrollTrigger; g.registerPlugin(ST);
+    var done = new WeakSet(), on = new WeakSet(), trs = [], tm = [];
+    var scan = function () {
+      if (dead) return;
+      var vh = w.innerHeight, batch = [];
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (done.has(el)) return; done.add(el);
+        for (var p = el.parentElement; p; p = p.parentElement) if (on.has(p)) return;
+        if (el.getBoundingClientRect().top < vh * 0.92) return;
+        on.add(el); batch.push(el);
+      });
+      if (!batch.length) return;
+      trs = trs.concat(ST.batch(batch, { start: 'top 106%', once: true, batchMax: 5, onEnter: function (els) { g.from(els, { opacity: 0, y: 36, duration: 0.9, ease: 'expo.out', stagger: 0.11, overwrite: 'auto', clearProps: 'opacity,transform' }); } }));
+      ST.refresh();
+    };
+    tm.push(setTimeout(scan, 80), setTimeout(function () { ORG_LENIS(); scan(); }, 900), setTimeout(scan, 2500));
+    stop = function () { tm.forEach(clearTimeout); trs.forEach(function (t) { t.kill(); }); };
+  });
+  return function () { dead = true; if (stop) stop(); };
+};
+var ORA_SEL = '.oc-sec .oc-wrap:not(.oc-g) > :not(.oc-content), .oc-sec .oc-content > *, .oc-sec .oc-g > *, .oo-sec .oo-wrap > :not(.oo-cards), .oo-cards > *, .ot-sec .ot-wrap:not(.ot-g) > :not(.ot-content), .ot-sec .ot-g > :not(.ot-sticky), .ot-content > *, .ot-strip > *, .pg-sec .pg-wrap > :not(.pa-vals):not(.pc-cards), .pa-vals > *, .pc-cards > *, .pc-area, .mp-sec .mp-wrap > *';
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menuOpen: false, lang: ORL.get(), mi: -1, orig: 'int', days: null, comp: false, combo: {}, sent: false, run: 0 }; }
+  componentDidMount() { var self = this; this._ora = ORA(ORA_SEL); this._unl = ORL.watch(function (l) { if (l !== self.state.lang) self.setState({ lang: l }); }); }
+  componentWillUnmount() { if (this._ora) this._ora(); if (this._unl) this._unl(); }
+  renderVals() {
+    var s = this.state, self = this, L = s.lang === 'es' ? 'es' : 'en', u = OO_U[L];
+    var key = this.props.area || 'kosa';
+    var ar = OO_A[L][key] || OO_A[L].kosa;
+    var nd = ar.docs.length;
+    var setLang = function (l) { ORL.set(l); self.setState({ lang: l }); };
+    return {
+      u: u, ar: ar, lang: L, onLang: setLang, docCls: 'oo-dgrid n' + Math.min(ar.docs.length, 3),
+      enCls: L === 'en' ? 'on' : '', esCls: L === 'es' ? 'on' : '',
+      setEn: function () { setLang('en'); }, setEs: function () { setLang('es'); },
+      cards: ar.items.map(function (it, i) { var href = OO_HREF[OO_N[key][i].id] || ''; return Object.assign({}, it, { href: href, hasPage: !!href, noPage: !href, open: function () { self.setState({ mi: i, days: null, combo: {}, sent: false, orig: 'int', comp: false }); } }); }),
+      mOpen: s.mi > -1, mClose: function () { self.setState({ mi: -1 }); }, m: s.mi > -1 ? { id: OO_N[key][s.mi].id, name: ar.items[s.mi].n, sub: u.mSub } : {},
+      incList: ar.inc.map(function (t, i) { return { n: '0' + (i + 1), t: t }; }),
+      docHead: nd >= 3 ? 'oo-dh3' : (nd === 2 ? 'oo-dh1' : 'oo-dh2'),
+      menuOpen: s.menuOpen, menuExp: s.menuOpen ? 'true' : 'false',
+      openMenu: function () { self.setState({ menuOpen: true }); }, closeMenu: function () { self.setState({ menuOpen: false }); }
+    };
+  }
+}
+</script>

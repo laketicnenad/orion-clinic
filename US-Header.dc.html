@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion Clinic Miami · Header</title>
+<script src="config.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+p,li,blockquote,figcaption,dd{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+body{margin:0}
+.oh{--ink:#16191C;--card:#FCFCFB;--mut:#555B62;--ln2:#E3E6E9;--bg2:#EEF0F2;--acc:#24406B;--accl:#E4EAF2;--accdd:#132440;--dk:#16191C;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;background:var(--dk);color:var(--dtx);position:relative;z-index:30;-webkit-font-smoothing:antialiased}
+.oh *{box-sizing:border-box}
+.oh :where(h4,p){margin:0;padding:0}
+.oh :where(a){color:inherit;text-decoration:none}
+.oh button{font:inherit;color:inherit;cursor:pointer}
+.oh-demo{background:var(--accdd);color:var(--dtx);font-size:13px;text-align:center;padding:9px 16px}
+.oh-wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.oh-hdi{position:relative;height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(233,235,237,.14)}
+.oh-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.035em}
+.oh-logo span{font-weight:400;opacity:.72}
+.oh-nav{display:flex;align-items:center;gap:4px;font-size:15px}
+.oh-nav>a,.oh-svw>a{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:6px}
+.oh-nav>a:hover,.oh-svw:hover>a,.oh-svw:focus-within>a,.oh-nav a.on{background:rgba(233,235,237,.1);color:var(--dtx)}
+.oh-svw>a svg{transition:transform .2s var(--ei)}
+.oh-svw:hover>a svg,.oh-svw:focus-within>a svg{transform:rotate(180deg)}
+.oh-ddw{display:none;position:absolute;left:0;right:0;top:62px;padding:30px 24px 0;z-index:40}
+.oh-svw:hover .oh-ddw,.oh-svw:focus-within .oh-ddw{display:block}
+.oh-dd{background:var(--card);color:var(--ink);border-radius:16px;border:1px solid var(--ln2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);overflow:hidden;animation:ohDrop .22s var(--ei) both}
+.oh-ddc{padding:28px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--ln2)}
+.oh-ddc h4{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:8px}
+.oh-ddc h4 a{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.oh-ddc h4 small{font-size:12.5px;font-weight:600;color:var(--acc);background:var(--accl);padding:3px 7px;border-radius:4px;white-space:nowrap}
+.oh-ddc>a{display:flex;align-items:center;min-height:36px;font-size:15px;color:var(--mut)}
+.oh-ddc a:hover{color:var(--acc)}
+.oh-ddp{background:var(--bg2);padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.oh-ddp b{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.oh-ddp p{font-size:15px;color:var(--mut)}
+.oh-ddp a{font-weight:500;color:var(--acc);min-height:36px;display:flex;align-items:center}
+.oh-hr{display:flex;align-items:center;gap:10px}
+.oh-lang{display:flex;padding:3px;border-radius:999px;background:rgba(233,235,237,.1)}
+.oh-lang button{border:0;background:none;height:34px;min-width:42px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dmut)}
+.oh-lang button.on{background:var(--dtx);color:var(--ink)}
+.oh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;white-space:nowrap;background:var(--dtx);color:var(--ink) !important;border:1px solid var(--dtx)}
+.oh-btn:hover{background:#FFFFFF}
+.oh-burger{display:none;width:44px;height:44px;border:0;background:none;align-items:center;justify-content:center;padding:0;color:var(--dtx)}
+.oh-ov{position:fixed;inset:0;background:rgba(16,19,22,.6);z-index:50}
+.oh-menu{position:fixed;top:0;right:0;bottom:0;width:min(88%,380px);background:var(--dk);color:var(--dtx);z-index:51;padding:12px 20px 28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;animation:ohSlide .3s var(--ei) both}
+.oh-menu nav{display:flex;flex-direction:column}
+.oh-menu nav a{min-height:52px;display:flex;align-items:center;border-bottom:1px solid var(--dln);font-size:19px}
+.oh-menu nav a.sub{min-height:44px;font-size:16px;color:var(--dmut);padding-left:14px}
+@keyframes ohDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes ohSlide{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.oh *{animation:none !important;transition:none !important}}
+@media (max-width:1080px){.oh-nav{display:none}.oh-burger{display:flex}}
+@media (max-width:768px){.oh-wrap{padding:0 16px}.oh-hdi{height:64px}.oh-hr .oh-lang,.oh-hr .oh-btn{display:none}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<div class="oh">
+<dc-import name="US-Demo" lang="{{lang}}" hint-size="100%,40px"></dc-import>
+<div class="oh-bar"><header class="oh-wrap oh-hdi">
+<a href="index.html" class="oh-logo" aria-label="Orion Clinic"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="16" r="2.6" fill="#9DB4D6"/><circle cx="11" cy="11" r="2.6" fill="#9DB4D6"/><circle cx="18" cy="6" r="2.6" fill="#9DB4D6"/></svg>Orion<span>Clinic</span></a>
+<nav class="oh-nav" aria-label="{{t.navA}}">
+<div class="oh-svw"><a href="index.html" class="{{svcOn}}" aria-haspopup="true">{{t.svc}}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+<div class="oh-ddw"><div class="oh-dd" role="menu">
+<sc-for list="{{t.cols}}" as="c" hint-placeholder-count="3"><div class="oh-ddc"><h4><a href="{{c.href}}">{{c.title}}</a><small>{{c.days}}</small></h4><sc-for list="{{c.items}}" as="it" hint-placeholder-count="5"><a href="{{it.h}}">{{it.l}}</a></sc-for></div></sc-for>
+<div class="oh-ddp"><div style="display: flex; flex-direction: column; gap: 8px"><b>{{t.ddEb}}</b><p>{{t.ddP}}</p></div><div><a href="index.html">{{t.video}}</a><a href="prices.html">{{t.prices}}</a></div></div>
+</div></div>
+</div>
+<sc-for list="{{t.nav}}" as="n" hint-placeholder-count="4"><a href="{{n.h}}" class="{{n.c}}" onClick="{{n.go}}">{{n.t}}</a></sc-for>
+</nav>
+<div class="oh-hr"><div class="oh-lang" role="group" aria-label="{{t.langA}}"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div><a href="index.html" class="oh-btn">{{t.cta}}</a><button type="button" class="oh-burger" aria-label="{{t.menu}}" onClick="{{openMenu}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
+</header></div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="oh-ov" onClick="{{closeMenu}}"></div>
+<div class="oh-menu" role="dialog" aria-label="{{t.menu}}"><div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px"><a href="index.html" class="oh-logo">Orion<span>Clinic</span></a><button type="button" class="oh-burger" style="display: flex" aria-label="{{t.close}}" onClick="{{closeMenu}}"><svg width="20" height="20" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+<nav aria-label="{{t.menu}}"><a href="index.html">{{t.home}}</a><sc-for list="{{t.cols}}" as="c" hint-placeholder-count="3"><a href="{{c.href}}" class="sub">{{c.title}}</a></sc-for><sc-for list="{{t.nav}}" as="n" hint-placeholder-count="4"><a href="{{n.h}}" onClick="{{n.go}}">{{n.t}}</a></sc-for></nav>
+<div class="oh-lang" role="group" aria-label="{{t.langA}}" style="align-self: flex-start"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div>
+<a href="index.html" class="oh-btn">{{t.cta}}</a></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en"},"onLang":{"editor":null},"active":{"editor":"enum","options":["usluge","cenovnik","onama","kontakt"],"default":"usluge"},"$preview":{"width":1440,"height":130}}'>
+var OH_H = { med: 'aesthetic-medicine.html', surg: 'plastic-surgery.html', hair: 'hair-restoration.html' };
+var OH_T = {
+  en: { demo: '', svc: 'Treatments', home: 'Home', menu: 'Menu', close: 'Close', cta: 'Plan your visit', video: 'Free virtual consultation', prices: 'Full price list', navA: 'Main menu', langA: 'Language',
+    ddEb: 'Not sure where to start?', ddP: 'A provider talks with you for 20 minutes by video and suggests a treatment and how many days to stay.',
+    nav: [['Coming to Miami', 'index.html#how-it-works', 'dolazak'], ['Prices', 'prices.html', 'cenovnik'], ['About us', 'about.html', 'onama'], ['Contact', 'contact.html', 'kontakt']],
+    cols: [
+      { title: 'Aesthetic Medicine', days: 'from 1 day', href: OH_H.med, items: [{ l: 'Botox and fillers', h: 'botox-and-fillers.html' }, { l: 'HIFU skin tightening', h: 'hifu.html' }, { l: 'Skin boosters', h: OH_H.med }, { l: 'Fractional laser', h: OH_H.med }, { l: 'PRP facial', h: OH_H.med }] },
+      { title: 'Plastic Surgery', days: 'from 7 days', href: OH_H.surg, items: [{ l: 'Rhinoplasty', h: 'rhinoplasty.html' }, { l: 'Eyelid surgery', h: 'eyelid-surgery.html' }, { l: 'Breast augmentation', h: 'breast-augmentation.html' }, { l: 'Liposuction', h: 'liposuction.html' }, { l: 'Tummy tuck', h: OH_H.surg }, { l: 'Facelift', h: OH_H.surg }, { l: 'Ear surgery', h: OH_H.surg }] },
+      { title: 'Hair Restoration', days: 'from 2 days', href: OH_H.hair, items: [{ l: 'Hair transplant', h: 'hair-transplant.html' }, { l: 'Beard and brows', h: 'beard-and-brows.html' }, { l: 'PRP for hair', h: OH_H.hair }] }
+    ] },
+  es: { demo: '', svc: 'Tratamientos', home: 'Inicio', menu: 'Menú', close: 'Cerrar', cta: 'Planea tu visita', video: 'Consulta virtual gratis', prices: 'Lista de precios', navA: 'Menú principal', langA: 'Idioma',
+    ddEb: '¿No sabes por dónde empezar?', ddP: 'Un especialista habla contigo 20 minutos por video y te sugiere un tratamiento y cuántos días quedarte.',
+    nav: [['Viajar a Miami', 'index.html#how-it-works', 'dolazak'], ['Precios', 'prices.html', 'cenovnik'], ['Nosotros', 'about.html', 'onama'], ['Contacto', 'contact.html', 'kontakt']],
+    cols: [
+      { title: 'Medicina Estética', days: 'desde 1 día', href: OH_H.med, items: [{ l: 'Botox y rellenos', h: 'botox-and-fillers.html' }, { l: 'HIFU para la piel', h: 'hifu.html' }, { l: 'Skin boosters', h: OH_H.med }, { l: 'Láser fraccionado', h: OH_H.med }, { l: 'PRP facial', h: OH_H.med }] },
+      { title: 'Cirugía Plástica', days: 'desde 7 días', href: OH_H.surg, items: [{ l: 'Rinoplastia', h: 'rhinoplasty.html' }, { l: 'Cirugía de párpados', h: 'eyelid-surgery.html' }, { l: 'Aumento de senos', h: 'breast-augmentation.html' }, { l: 'Liposucción', h: 'liposuction.html' }, { l: 'Abdominoplastia', h: OH_H.surg }, { l: 'Lifting facial', h: OH_H.surg }, { l: 'Cirugía de orejas', h: OH_H.surg }] },
+      { title: 'Restauración Capilar', days: 'desde 2 días', href: OH_H.hair, items: [{ l: 'Trasplante de cabello', h: 'hair-transplant.html' }, { l: 'Barba y cejas', h: 'beard-and-brows.html' }, { l: 'PRP para el cabello', h: OH_H.hair }] }
+    ] }
+};
+var OHS = function (sel, bg) {
+  var w = typeof window !== 'undefined' ? window : null; if (!w) return function () {};
+  var bar = null, sp = null, last = 0, pinned = false, top0 = 0, H = 0, raf = 0, padO = 0, rm = false;
+  try { rm = w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var st = function (o) { for (var k in o) bar.style[k] = o[k]; };
+  var unpin = function () { pinned = false; st({ position: '', top: '', left: '', right: '', zIndex: '', transform: '', transition: '', background: '' }); sp.style.paddingTop = ''; };
+  var upd = function () {
+    raf = 0; if (!bar) { bar = document.querySelector(sel); if (!bar) return; sp = bar.parentElement; last = w.scrollY; }
+    var y = w.scrollY, d = y - last; last = y;
+    if (!pinned) {
+      var r = bar.getBoundingClientRect(); top0 = r.top + y; H = r.height;
+      if (y > top0 + H + 60) { pinned = true; padO = parseFloat(w.getComputedStyle(sp).paddingTop) || 0; sp.style.paddingTop = (padO + H) + 'px';
+        st({ position: 'fixed', top: '0px', left: '0px', right: '0px', zIndex: '60', background: bg, transition: 'none', transform: 'translateY(-100%)' });
+        w.requestAnimationFrame(function () { if (pinned) bar.style.transition = rm ? 'none' : 'transform .38s cubic-bezier(.2,0,0,1)'; }); }
+      return;
+    }
+    if (y <= top0) { unpin(); return; }
+    if (d < -2) bar.style.transform = 'translateY(0)'; else if (d > 2) bar.style.transform = 'translateY(-100%)';
+  };
+  var on = function () { if (!raf) raf = w.requestAnimationFrame(upd); };
+  w.addEventListener('scroll', on, { passive: true });
+  return function () { w.removeEventListener('scroll', on); if (raf) w.cancelAnimationFrame(raf); };
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { own: null, menuOpen: false }; }
+  componentDidMount() { this._ohs = OHS('.oh-bar', '#16191C'); }
+  componentWillUnmount() { if (this._ohs) this._ohs(); }
+  pick(l) { if (typeof this.props.onLang === 'function') this.props.onLang(l); else this.setState({ own: l }); }
+  renderVals() {
+    var self = this, s = this.state;
+    var l = typeof this.props.onLang === 'function' ? (this.props.lang || 'en') : (s.own || this.props.lang || 'en');
+    if (l !== 'es') l = 'en';
+    var act = this.props.active || 'usluge', T = OH_T[l];
+    var t = Object.assign({}, T, { nav: T.nav.map(function (n) { return { t: n[0], h: n[1], c: n[2] === act ? 'on' : '', go: function () { if (n[1].indexOf('#') > -1) { try { window.localStorage.setItem('orion-us-goto', n[1].split('#')[1] + '|' + Date.now()); } catch (e) {} } } }; }) });
+    return { lang: l, t: t, svcOn: act === 'usluge' ? 'on' : '', esCls: l === 'es' ? 'on' : '', enCls: l === 'en' ? 'on' : '', esOn: l === 'es' ? 'true' : 'false', enOn: l === 'en' ? 'true' : 'false', setEs: function () { self.pick('es'); }, setEn: function () { self.pick('en'); },
+      menuOpen: s.menuOpen, openMenu: function () { self.setState({ menuOpen: true }); }, closeMenu: function () { self.setState({ menuOpen: false }); } };
+  }
+}
+</script>
+</body>
+</html>

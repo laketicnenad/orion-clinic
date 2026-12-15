@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion Clinic Miami · Demo banner</title>
+<script src="config.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.od{font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:#132440;color:#E9EBED;font-size:13px;line-height:1.4;display:flex;justify-content:center;align-items:center;padding:6px 56px;min-height:40px;position:relative;text-align:center;-webkit-font-smoothing:antialiased}
+.od button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;background:none;color:#E9EBED;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px}
+.od button:hover{background:rgba(233,235,237,.1)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<sc-if value="{{show}}" hint-placeholder-val="{{ true }}"><div class="od" role="note"><span>{{text}}</span><button type="button" aria-label="{{close}}" onClick="{{hide}}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en"},"$preview":{"width":1440,"height":40}}'>
+var OD_KEY = 'orion-us-demo-closed';
+var odGet = function () { try { return window.sessionStorage.getItem(OD_KEY) === '1'; } catch (e) { return false; } };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { closed: odGet() }; }
+  renderVals() {
+    var self = this, en = this.props.lang !== 'es';
+    return { show: !this.state.closed, text: en ? 'Demo site for a fictional clinic. Bookings and payments are not processed.' : 'Sitio demo de una clínica ficticia. No se procesan reservas ni pagos.', close: en ? 'Close' : 'Cerrar',
+      hide: function () { try { window.sessionStorage.setItem(OD_KEY, '1'); } catch (e) {} self.setState({ closed: true }); } };
+  }
+}
+</script>
+</body>
+</html>

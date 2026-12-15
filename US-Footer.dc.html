@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orion Clinic Miami · Footer</title>
+<script src="config.js"></script>
+<script src="dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+p,li,blockquote,figcaption,dd{text-wrap:pretty}h1,h2,h3,h4{text-wrap:balance}
+body{margin:0}
+.of{--ink:#16191C;--dk:#16191C;--dln:#363C42;--dtx:#E9EBED;--dmut:#A3A9B0;--dacc:#9DB4D6;--ei:cubic-bezier(.2,0,0,1);font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;letter-spacing:-.008em;background:var(--dk);color:var(--dtx);padding:88px 0 32px;-webkit-font-smoothing:antialiased}
+.of *{box-sizing:border-box}
+.of :where(h2,h4,p){margin:0;padding:0}
+.of :where(a){color:inherit;text-decoration:none}
+.of button{font:inherit;cursor:pointer}
+.of-wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.of-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:56px;border-bottom:1px solid var(--dln)}
+.of-cta h2{font-size:44px;line-height:1.05;letter-spacing:-.035em;font-weight:500;max-width:18ch;font-family:inherit}
+.of-btns{display:flex;flex-wrap:wrap;gap:12px}
+.of-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:6px;font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;border:1px solid var(--dtx);background:var(--dtx);color:var(--ink) !important}
+.of-btn:hover{background:#FFFFFF;border-color:#FFFFFF}
+.of-btng{background:rgba(233,235,237,.08);border-color:rgba(233,235,237,.32);color:var(--dtx) !important}
+.of-btng:hover{background:rgba(233,235,237,.16);border-color:var(--dtx)}
+.of-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.035em}
+.of-logo span{font-weight:400;opacity:.72}
+.of-cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding:48px 0}
+.of-col{display:flex;flex-direction:column;gap:4px}
+.of-col h4{font-family:inherit;font-variant-numeric:tabular-nums;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dmut);margin-bottom:8px}
+.of-col a{min-height:36px;display:flex;align-items:center;font-size:15px}
+.of-col a:hover{color:var(--dacc)}
+.of-ct{font-size:15px;color:var(--dmut);line-height:1.5;margin-bottom:6px}
+.of-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--dln);font-size:13px;color:var(--dmut)}
+.of-bot nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.of-bot nav a{min-height:44px;display:inline-flex;align-items:center}
+.of-bot nav a:hover,.of-pl:hover{color:var(--dtx)}
+.of-pl{border:0;background:none;padding:0;font:inherit;font-size:13px;color:inherit;min-height:44px;cursor:pointer}
+.of-lang{display:flex;padding:3px;border-radius:999px;background:rgba(233,235,237,.1)}
+.of-lang button{border:0;background:none;height:34px;min-width:42px;padding:0 10px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:inherit;font-variant-numeric:tabular-nums;font-size:12px;font-weight:500;color:var(--dmut)}
+.of-lang button.on{background:var(--dtx);color:var(--ink)}
+@media (max-width:768px){
+.of{padding:64px 0 24px}
+.of-wrap{padding:0 16px}
+.of-cta h2{font-size:32px}
+.of-btns{flex-direction:column;align-items:stretch;width:100%}
+.of-btn{width:100%}
+.of-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.of-cols .of-col:first-child{grid-column:1/-1}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #24406B;outline-offset:2px;box-shadow:0 0 0 4px rgba(255,255,255,.92)}
+</style>
+</helmet>
+<footer class="of">
+<div class="of-wrap">
+<div class="of-cta"><h2>{{t.h}}</h2><div class="of-btns"><a href="contact.html" class="of-btn">{{t.b1}}</a><a href="index.html#planner" class="of-btn of-btng">{{t.b2}}</a></div></div>
+<div class="of-cols">
+<div class="of-col" style="gap: 16px"><span class="of-logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="16" r="2.6" fill="#9DB4D6"/><circle cx="11" cy="11" r="2.6" fill="#9DB4D6"/><circle cx="18" cy="6" r="2.6" fill="#9DB4D6"/></svg>Orion<span>Clinic</span></span><p style="font-size: 15px; color: #A3A9B0; max-width: 34ch">{{t.tag}}</p></div>
+<sc-for list="{{t.cols}}" as="c" hint-placeholder-count="2"><div class="of-col"><h4>{{c.h}}</h4><sc-for list="{{c.l}}" as="l" hint-placeholder-count="4"><a href="{{l.h}}">{{l.t}}</a></sc-for></div></sc-for>
+<div class="of-col"><h4>{{t.ctH}}</h4><p class="of-ct">1450 Brickell Ave, Suite 900<br>Miami, FL 33131</p><a href="tel:+13055550111">{{t.call}} (305) 555-0111</a><a href="sms:+13055550111">{{t.text}}</a><a href="mailto:orion@example.com">orion@example.com</a><p class="of-ct" style="margin-top: 6px">{{t.hours}}</p></div>
+</div>
+<div class="of-bot"><span>{{t.demo}}</span><nav aria-label="{{t.legalA}}"><button type="button" class="of-pl" onClick="{{openPriv}}">{{t.priv}}</button><button type="button" class="of-pl" onClick="{{openTerms}}">{{t.terms}}</button><button type="button" class="of-pl" onClick="{{openNpp}}">{{t.npp}}</button><button type="button" class="of-pl" onClick="{{openA11y}}">{{t.a11y}}</button><a href="https://example.com/instagram" target="_blank" rel="noopener">Instagram</a></nav><div class="of-lang" role="group" aria-label="{{t.langA}}"><button type="button" class="{{enCls}}" onClick="{{setEn}}" aria-pressed="{{enOn}}">EN</button><button type="button" class="{{esCls}}" onClick="{{setEs}}" aria-pressed="{{esOn}}">ES</button></div></div>
+</div>
+</footer>
+<sc-if value="{{policy}}" hint-placeholder-val="{{ false }}"><dc-import name="US-Privatnost" lang="{{lang}}" doc="{{doc}}" on-close="{{closePolicy}}" hint-size="100%,1px"></dc-import></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en"},"onLang":{"editor":null},"$preview":{"width":1440,"height":560}}'>
+var OF_T = {
+  en: { h: 'Your first step is a free virtual consultation.', b1: 'Book online', b2: 'Plan your visit', tag: 'Plastic surgery, aesthetic medicine and hair restoration in Brickell, Miami. Accredited outpatient surgery center and partner recovery suites.',
+    cols: [{ h: 'Treatments', l: [{ t: 'Aesthetic Medicine', h: 'aesthetic-medicine.html' }, { t: 'Plastic Surgery', h: 'plastic-surgery.html' }, { t: 'Hair Restoration', h: 'hair-restoration.html' }, { t: 'Prices', h: 'prices.html' }] },
+      { h: 'Clinic', l: [{ t: 'About us', h: 'about.html' }, { t: 'Visit planner', h: 'index.html#planner' }, { t: 'FAQ', h: 'index.html#faq' }, { t: 'Contact', h: 'contact.html' }] }],
+    demo: '© 2026 Orion Clinic · demo site of a fictional clinic', ctH: 'Contact', call: 'Call', text: 'Text us', hours: 'Mon–Fri 8am–8pm · Sat 9am–3pm · Sun closed',
+    priv: 'Privacy Policy', terms: 'Terms', npp: 'Notice of Privacy Practices', a11y: 'Accessibility', legalA: 'Legal', langA: 'Language' },
+  es: { h: 'Tu primer paso es una consulta virtual gratis.', b1: 'Reserva en línea', b2: 'Planea tu visita', tag: 'Cirugía plástica, medicina estética y restauración capilar en Brickell, Miami. Centro quirúrgico ambulatorio acreditado y suites de recuperación asociadas.',
+    cols: [{ h: 'Tratamientos', l: [{ t: 'Medicina Estética', h: 'aesthetic-medicine.html' }, { t: 'Cirugía Plástica', h: 'plastic-surgery.html' }, { t: 'Restauración Capilar', h: 'hair-restoration.html' }, { t: 'Precios', h: 'prices.html' }] },
+      { h: 'Clínica', l: [{ t: 'Nosotros', h: 'about.html' }, { t: 'Planificador de visita', h: 'index.html#planner' }, { t: 'Preguntas frecuentes', h: 'index.html#faq' }, { t: 'Contacto', h: 'contact.html' }] }],
+    demo: '© 2026 Orion Clinic · sitio demo de una clínica ficticia', ctH: 'Contacto', call: 'Llama', text: 'Envíanos un mensaje de texto', hours: 'Lun–Vie 8am–8pm · Sáb 9am–3pm · Dom cerrado',
+    priv: 'Política de privacidad', terms: 'Términos', npp: 'Aviso de prácticas de privacidad', a11y: 'Accesibilidad', legalA: 'Legal', langA: 'Idioma' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { own: null, policy: false, doc: 'privacy' }; }
+  pick(l) { if (typeof this.props.onLang === 'function') this.props.onLang(l); else this.setState({ own: l }); }
+  renderVals() {
+    var self = this;
+    var l = typeof this.props.onLang === 'function' ? (this.props.lang || 'en') : (this.state.own || this.props.lang || 'en');
+    if (l !== 'es') l = 'en';
+    var op = function (d) { return function () { self.setState({ policy: true, doc: d }); }; };
+    return { lang: l, policy: this.state.policy, doc: this.state.doc, openPriv: op('privacy'), openTerms: op('terms'), openNpp: op('npp'), openA11y: op('a11y'), closePolicy: function () { self.setState({ policy: false }); }, t: OF_T[l], esCls: l === 'es' ? 'on' : '', enCls: l === 'en' ? 'on' : '', esOn: l === 'es' ? 'true' : 'false', enOn: l === 'en' ? 'true' : 'false', setEs: function () { self.pick('es'); }, setEn: function () { self.pick('en'); } };
+  }
+}
+</script>
+</body>
+</html>
